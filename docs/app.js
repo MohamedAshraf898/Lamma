@@ -103,6 +103,16 @@
   /* Toast */
   const toast = msg => { const t = $('[data-toast]'); t.textContent = msg; t.classList.add('is-on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('is-on'), 2600); };
 
+
+  /* Home section art */
+  const byArt = a => P.find(p => p.a === a);
+  $$('[data-tile]').forEach(t => { t.innerHTML = img(byArt(t.dataset.tile), '#E6D8C1'); });
+  $('[data-spot-img]').innerHTML = `<svg viewBox="-20 0 240 250" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="-40" width="300" height="250" fill="#EDE2D0"/><circle cx="100" cy="120" r="92" fill="#F4EBDD"/><ellipse cx="100" cy="212" rx="46" ry="4" fill="${D}" opacity=".12"/>${art.lantern}</svg>`;
+  $('[data-gift-img]').innerHTML = `<svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="300" height="300" fill="#6A3F25"/><circle cx="150" cy="150" r="104" fill="#74472B"/><ellipse cx="150" cy="232" rx="78" ry="6" fill="#2A1A10" opacity=".3"/><rect x="82" y="128" width="136" height="104" fill="#EDE2D0"/><rect x="74" y="108" width="152" height="26" fill="#F7F2EA"/><rect x="142" y="108" width="16" height="124" fill="${G}"/><path d="M150 108c-26-30-50-14-36-2 8 7 24 4 36 2Zm0 0c26-30 50-14 36-2-8 7-24 4-36 2Z" fill="none" stroke="${G}" stroke-width="4"/><rect x="172" y="170" width="34" height="22" fill="#F7F2EA" transform="rotate(-8 189 181)"/><path d="M178 178h20M178 184h14" stroke="#B98A5E" stroke-width="1.5" transform="rotate(-8 189 181)"/></svg>`;
+  const ugcBg = ['#E6D8C1', '#3A2518', '#EFE6D7', '#D9C6A6', '#4A2C1B', '#EDE2D0'];
+  $('[data-ugc]').innerHTML = ['lantern', 'tray', 'dates', 'burner', 'cups', 'calendar'].map((a, i) => `<a href="#" aria-label="صورة من Instagram">${img(byArt(a), ugcBg[i])}</a>`).join('');
+  $('[data-news]').addEventListener('submit', e => { e.preventDefault(); e.target.reset(); toast('شكراً! هنبعتلك أول ما يكون فيه جديد'); });
+
   /* Cart */
   const THRESHOLD = 1500;
   let cart = [];
