@@ -30,7 +30,11 @@
   <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.4-.3Z"/></symbol>
 </svg>
 
-<p class="bar">شحن مجاني فوق <span class="num">1,500</span> ج.م · الدفع عند الاستلام<span class="hide-sm"> · قسّطها مع ValU</span></p>
+<div class="bar" data-bar aria-live="polite">
+  <p class="is-on">شحن مجاني فوق <span class="num">1,500</span> ج.م</p>
+  <p data-ramadan>رمضان بعد <span class="num" data-days></span> يوم · اطلب بدري واستلم قبل أول يوم</p>
+  <p>الدفع عند الاستلام · أو قسّطها مع ValU</p>
+</div>
 
 <header class="header" data-header>
   <div class="wrap header__in">
@@ -66,6 +70,7 @@
           <a href="#shop" class="btn">تسوّق المجموعة</a>
           <a href="#philosophy" class="textlink">حكايتنا <svg class="icon icon--arrow"><use href="#i-arrow"/></svg></a>
         </div>
+        <p class="proof"><span class="stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span><span><b class="num">4.9</b> من <span class="num">209</span> تقييم</span><span class="proof__sep"></span><span>بيوصلك قبل رمضان</span></p>
       </div>
     </div>
   </section>
@@ -93,6 +98,22 @@
     <div class="wrap">
       <div class="head head--center"><div><p class="eyebrow">٨ قطع</p><h2 class="title">المجموعة الرمضانية</h2></div></div>
       <div class="grid" data-grid></div>
+    </div>
+  </section>
+
+  <section class="section bundle-sec" id="bundle">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">كوّن طقمك</p><h2 class="title">اختار ٣ قطع أو أكتر ووفّر ١٠٪</h2></div></div>
+      <div class="bundle">
+        <ul class="bundle__list" data-bundle></ul>
+        <aside class="bundle__sum">
+          <p class="bundle__count" data-bundle-count></p>
+          <div class="bundle__price"><s class="num" data-bundle-was></s><span class="num" data-bundle-total></span></div>
+          <p class="bundle__hint" data-bundle-hint></p>
+          <button class="btn btn--block" data-bundle-add>أضف الطقم للسلة</button>
+          <p class="fine">الخصم بيتحسب تلقائي في السلة</p>
+        </aside>
+      </div>
     </div>
   </section>
 
@@ -212,7 +233,7 @@
       </div>
       <div class="pdp__info">
         <div style="display:grid;gap:14px">
-          <div class="pdp__rating"><span class="stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span><span class="num">4.9</span><span>· ٤٨ تقييم</span></div>
+          <a href="#reviews" class="pdp__rating"><span class="stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span><span class="num" data-rate></span><span data-rate-count></span></a>
           <h1 class="pdp__title" data-name></h1>
           <div class="pdp__price" data-price></div>
         </div>
@@ -231,6 +252,9 @@
           <div class="qty"><button data-step="-1" aria-label="تقليل"><svg class="icon"><use href="#i-minus"/></svg></button><input type="number" value="1" min="1" data-qty aria-label="الكمية"><button data-step="1" aria-label="زيادة"><svg class="icon"><use href="#i-plus"/></svg></button></div>
           <button class="btn" data-add-current data-atc>أضف للسلة</button>
         </div>
+        <p class="eta"><svg class="icon"><use href="#i-truck"/></svg><span data-eta></span></p>
+        <ul class="paychips" aria-label="طرق الدفع"><li>كاش عند الاستلام</li><li>Visa / Mastercard</li><li>Meeza</li><li>ValU</li></ul>
+        <div class="pair" data-pair></div>
         <ul class="assure">
           <li><svg class="icon"><use href="#i-truck"/></svg>يوصلك خلال ٢–٥ أيام عمل</li>
           <li><svg class="icon"><use href="#i-cash"/></svg>الدفع عند الاستلام</li>
@@ -244,6 +268,27 @@
       </div>
     </div>
   </div>
+  <section class="section reviews" id="reviews">
+    <div class="wrap reviews__in">
+      <div class="reviews__sum">
+        <h2 class="title">آراء العملاء</h2>
+        <p class="reviews__score"><span class="num" data-rate></span><span class="stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span></p>
+        <p class="lede" data-rate-count></p>
+        <ul class="bars">
+          <li><span class="num">5</span><i><b style="width:86%"></b></i><span class="num">86%</span></li>
+          <li><span class="num">4</span><i><b style="width:10%"></b></i><span class="num">10%</span></li>
+          <li><span class="num">3</span><i><b style="width:3%"></b></i><span class="num">3%</span></li>
+          <li><span class="num">2</span><i><b style="width:1%"></b></i><span class="num">1%</span></li>
+          <li><span class="num">1</span><i><b style="width:0%"></b></i><span class="num">0%</span></li>
+        </ul>
+      </div>
+      <div class="reviews__list">
+        <article class="rev"><span class="stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span><h3>أحسن من الصور</h3><p>التشطيب نضيف جداً واتركب في دقيقتين من غير أي عُدّة. بعد العيد رجع في علبته.</p><footer>منى — القاهرة · <span class="verified">مشترية مؤكدة</span></footer></article>
+        <article class="rev"><span class="stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span><h3>شكله راقي على السفرة</h3><p>أول مرة ديكور رمضان مايبقاش عبء بعد الشهر. الخشب تقيل ومتين.</p><footer>أحمد — الإسكندرية · <span class="verified">مشتري مؤكد</span></footer></article>
+        <article class="rev"><span class="stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span><h3>هدية موفقة</h3><p>التغليف محترم والتوصيل كان في معاده بالظبط، والكارت كان لمسة حلوة.</p><footer>سارة — المنصورة · <span class="verified">مشترية مؤكدة</span></footer></article>
+      </div>
+    </div>
+  </section>
   <section class="section" style="background:var(--paper)">
     <div class="wrap">
       <div class="head head--center"><div><h2 class="title">تكمّل اللمّة</h2></div></div>
@@ -291,9 +336,9 @@
   <div class="drawer__head"><span>السلة <span class="num" data-count>(0)</span></span><button data-close aria-label="إغلاق"><svg class="icon"><use href="#i-close"/></svg></button></div>
   <div class="drawer__body" data-cart></div>
   <div class="drawer__foot" data-cart-foot hidden>
-    <div class="total"><span>الإجمالي</span><span class="num" data-total></span></div>
-    <button class="btn btn--block" data-checkout>إتمام الطلب</button>
-    <p class="fine">الدفع عند الاستلام · كارت · ValU</p>
+    <div class="sums" data-sums></div>
+    <button class="btn btn--block" data-checkout>إتمام الطلب · <span class="num" data-total></span></button>
+    <p class="fine"><span data-eta-short></span> · الدفع عند الاستلام · كارت · ValU</p>
   </div>
 </aside>
 

@@ -10,10 +10,28 @@
     { id: 7, t: 'طقم التمر', s: '٣ أطباق في قاعدة واحدة.', p: 1350, c: 1600, a: 'dates', ph: ['1648288718348-4b6d53755716', '1771231591559-d19c89ad118a', '1629738601425-494c3d6ba3e2', '1774791500971-ddaafd214520'], bg: '#E8DCC8' },
     { id: 8, t: 'حامل المياه', s: 'لسفرة الإفطار.', p: 720, a: 'water', ph: ['1792187907220-9c8ed3fcec46', '1792187761442-290ad0fae397', '1663489319505-a745a2429698', '1773314863076-835e0bdbe3ea'], bg: '#EFE6D7' }
   ];
+  const R = { 1: [4.9, 48], 2: [4.8, 31], 3: [4.9, 22], 4: [4.8, 27], 5: [5.0, 14], 6: [4.7, 19], 7: [4.9, 36], 8: [4.8, 12] };
+  const PAIRS = { 1: [7, 3], 2: [3, 1], 3: [2, 1], 4: [7, 5], 5: [4, 7], 6: [1, 7], 7: [4, 5], 8: [4, 7] };
+  const BUNDLE_MIN = 3, BUNDLE_OFF = .10;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const money = n => `${n.toLocaleString('en-US')} ج.م`;
   const icon = id => `<svg class="icon"><use href="#i-${id}"/></svg>`;
+  const stars = () => `<span class="stars">${icon('star').repeat(5)}</span>`;
+  const byId = id => P.find(p => p.id === +id);
+
+  /* Delivery window: 2 to 5 working days, Friday off */
+  const fmt = d => d.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+  const workdays = n => { const d = new Date(); let k = 0; while (k < n) { d.setDate(d.getDate() + 1); if (d.getDay() !== 5) k++; } return d; };
+  const etaFrom = workdays(2), etaTo = workdays(5);
+  const etaLong = `اطلب النهارده، يوصلك بين ${fmt(etaFrom)} و${fmt(etaTo)}`;
+  const etaShort = `يوصلك قبل ${fmt(etaTo)}`;
+
+  /* Announcement bar: rotate messages, count down to Ramadan */
+  const daysLeft = Math.ceil((new Date('2027-02-08T00:00:00+02:00') - Date.now()) / 864e5);
+  if (daysLeft > 0) $('[data-days]').textContent = daysLeft; else $('[data-ramadan]').remove();
+  const barItems = $$('[data-bar] p'); let bi = 0;
+  setInterval(() => { barItems[bi].classList.remove('is-on'); bi = (bi + 1) % barItems.length; barItems[bi].classList.add('is-on'); }, 4500);
   /* Photos: Unsplash (free licence), served from their CDN */
   const src = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`;
   const photo = (id, w = 700, alt = '', eager = false) => `<img class="ph" src="${src(id, w)}" srcset="${src(id, Math.round(w / 2))} ${Math.round(w / 2)}w, ${src(id, w)} ${w}w, ${src(id, w * 2)} ${w * 2}w" sizes="(max-width: 899px) 100vw, 50vw" alt="${alt}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
@@ -23,10 +41,13 @@
 
   /* Cards */
   const priceHtml = pr => `<span>${money(pr.p)}</span>${pr.c ? `<s>${money(pr.c)}</s>` : ''}`;
-  const card = pr => `<article class="card">
-    <div class="card__img">${img(pr)}${pr.flag ? `<span class="card__flag">${pr.flag}</span>` : ''}<button class="btn card__add" data-add="${pr.id}">أضف للسلة</button></div>
-    <div class="card__info"><h3 class="card__name"><a href="#product" data-product="${pr.id}">${pr.t}</a></h3><p class="price${pr.c ? ' price--sale' : ''}">${priceHtml(pr)}</p></div>
+  const card = pr => {
+    const off = pr.c ? Math.round((pr.c - pr.p) * 100 / pr.c) : 0;
+    return `<article class="card">
+    <div class="card__img">${img(pr)}${pr.flag ? `<span class="card__flag">${pr.flag}</span>` : ''}${off ? `<span class="card__off num">−${off}%</span>` : ''}<button class="btn card__add" data-add="${pr.id}">أضف للسلة</button><button class="card__plus" data-add="${pr.id}" aria-label="أضف ${pr.t} للسلة">${icon('plus')}</button></div>
+    <div class="card__info"><h3 class="card__name"><a href="#product" data-product="${pr.id}">${pr.t}</a></h3><p class="card__rate">${stars()}<span class="num">${R[pr.id][0].toFixed(1)}</span><span class="num">(${R[pr.id][1]})</span></p><p class="price${pr.c ? ' price--sale' : ''}">${priceHtml(pr)}</p></div>
   </article>`;
+  };
   $('[data-grid]').innerHTML = P.map(card).join('');
 
   /* Product view */
@@ -49,8 +70,24 @@
     low.hidden = !pr.stock;
     if (pr.stock) low.textContent = `باقي ${pr.stock} قطع بس من الدفعة دي`;
     $('[data-related]').innerHTML = P.filter(p => p.id !== pr.id).slice(0, 4).map(card).join('');
+    $$('[data-rate]').forEach(e => e.textContent = R[pr.id][0].toFixed(1));
+    $$('[data-rate-count]').forEach(e => e.textContent = `· ${R[pr.id][1]} تقييم`);
+    $('[data-eta]').textContent = etaLong;
+    renderPair();
     $('[data-qty]').value = 1;
   };
+  /* Frequently bought together */
+  let pairOn = {};
+  function renderPair() {
+    const ids = [current.id, ...PAIRS[current.id]];
+    ids.forEach(id => { if (!(id in pairOn)) pairOn[id] = true; });
+    const picked = ids.filter(id => id === current.id || pairOn[id]);
+    const total = picked.reduce((a, id) => a + byId(id).p, 0);
+    $('[data-pair]').innerHTML = `<p class="pair__title">بيتطلبوا مع بعض</p><ul>${ids.map(id => { const pr = byId(id); const me = id === current.id;
+      return `<li><label><input type="checkbox" data-pair-id="${id}" ${me || pairOn[id] ? 'checked' : ''} ${me ? 'disabled' : ''}><span class="pair__img">${img(pr, 0, 120)}</span><span class="pair__name">${me ? 'القطعة دي: ' : ''}${pr.t}</span><span class="num">${money(pr.p)}</span></label></li>`; }).join('')}</ul>
+      <div class="pair__foot"><span>الإجمالي <b class="num">${money(total)}</b></span><button class="textlink" data-pair-add>أضف ${picked.length === 1 ? 'القطعة' : `الـ${picked.length} قطع`} للسلة</button></div>`;
+  }
+  document.addEventListener('change', e => { const c = e.target.closest('[data-pair-id]'); if (c) { pairOn[c.dataset.pairId] = c.checked; renderPair(); } });
   renderProduct(P[0]);
 
   $$('input[name="wood"]').forEach(r => r.addEventListener('change', () => { $('[data-swatch-name]').textContent = r.value; }));
@@ -94,39 +131,68 @@
 
   /* Cart */
   const THRESHOLD = 1500;
-  let cart = [];
+  let cart = [], wrap = false;
+  const totals = () => {
+    const sub = cart.reduce((a, l) => a + l.q * l.p.p, 0);
+    const was = cart.reduce((a, l) => a + l.q * (l.p.c || l.p.p), 0);
+    const distinct = new Set(cart.map(l => l.p.id)).size;
+    const off = distinct >= BUNDLE_MIN ? Math.round(sub * BUNDLE_OFF) : 0;
+    return { sub, off, total: sub - off, saved: was - sub + off, distinct, count: cart.reduce((a, l) => a + l.q, 0) };
+  };
   const renderCart = () => {
-    const count = cart.reduce((a, l) => a + l.q, 0);
-    const total = cart.reduce((a, l) => a + l.q * l.p.p, 0);
-    $$('[data-count]').forEach(c => c.textContent = `(${count})`);
+    const t = totals();
+    $$('[data-count]').forEach(c => c.textContent = `(${t.count})`);
     const body = $('[data-cart]'), foot = $('[data-cart-foot]');
-    if (!count) {
+    if (!t.count) {
       body.innerHTML = `<div class="empty"><img src="lamma-mark-brown.png" alt="" width="37" height="90"><p>سلتك فاضية لسه.</p><a href="#shop" class="btn" data-close>تسوّق المجموعة</a></div>`;
       foot.hidden = true; return;
     }
-    const left = THRESHOLD - total, pct = Math.min(100, total * 100 / THRESHOLD);
-    body.innerHTML = `<div class="ship"><p>${left > 0 ? `فاضلك <span class="num">${money(left)}</span> على الشحن المجاني` : 'الشحن عليك مجاناً'}</p><div class="ship__track"><div class="ship__fill" style="width:${pct}%"></div></div></div>` +
+    const left = THRESHOLD - t.total, pct = Math.min(100, t.total * 100 / THRESHOLD);
+    const nudge = t.distinct === BUNDLE_MIN - 1 ? `<p class="nudge">ضيف قطعة كمان وخد خصم ١٠٪ على السلة كلها</p>` : t.off ? `<p class="nudge nudge--ok">خصم الطقم ١٠٪ اتطبّق</p>` : '';
+    const ups = P.filter(p => !cart.some(l => l.p.id === p.id)).slice(0, 2);
+    body.innerHTML = `<div class="ship"><p>${left > 0 ? `فاضلك <span class="num">${money(left)}</span> على الشحن المجاني` : 'الشحن عليك مجاناً'}</p><div class="ship__track"><div class="ship__fill" style="width:${pct}%"></div></div></div>${nudge}` +
       cart.map((l, i) => `<div class="line"><div class="line__img">${img(l.p, 0, 200)}</div><div>
-        <div class="line__top"><span>${l.p.t}</span><span class="num">${money(l.p.p * l.q)}</span></div>
+        <div class="line__top"><span>${l.p.t}</span><span class="num">${l.p.c ? `<s>${money(l.p.c * l.q)}</s> ` : ''}${money(l.p.p * l.q)}</span></div>
         <p class="line__sub">خشب ${l.v}</p>
         <div class="line__bottom"><div class="qty qty--sm"><button data-line="${i}" data-d="-1" aria-label="تقليل">${icon('minus')}</button><input value="${l.q}" readonly aria-label="الكمية"><button data-line="${i}" data-d="1" aria-label="زيادة">${icon('plus')}</button></div><button class="line__rm" data-rm="${i}">إزالة</button></div>
-      </div></div>`).join('');
-    $('[data-total]').textContent = money(total);
+      </div></div>`).join('') +
+      (ups.length ? `<div class="ups"><p class="ups__title">تكمّل اللمّة</p>${ups.map(p => `<div class="ups__item"><span class="ups__img">${img(p, 0, 120)}</span><span class="ups__name">${p.t}<span class="num">${money(p.p)}</span></span><button class="ups__add" data-add="${p.id}" aria-label="أضف ${p.t}">${icon('plus')}</button></div>`).join('')}</div>` : '') +
+      `<label class="wrapopt"><input type="checkbox" data-wrap ${wrap ? 'checked' : ''}><span>غلّفها هدية مع كارت إهداء <em>مجاناً</em></span></label>`;
+    $('[data-sums]').innerHTML = `<p><span>المجموع</span><span class="num">${money(t.sub)}</span></p>${t.off ? `<p class="sums__off"><span>خصم الطقم ١٠٪</span><span class="num">−${money(t.off)}</span></p>` : ''}<p><span>الشحن</span><span>${left > 0 ? 'بيتحسب في الخطوة الجاية' : 'مجاناً'}</span></p>${t.saved > 0 ? `<p class="sums__saved"><span>إنت وفّرت</span><span class="num">${money(t.saved)}</span></p>` : ''}`;
+    $('[data-total]').textContent = money(t.total);
+    $('[data-eta-short]').textContent = etaShort;
     foot.hidden = false;
   };
+  document.addEventListener('change', e => { if (e.target.matches('[data-wrap]')) wrap = e.target.checked; });
+  const put = (pr, q = 1, v = 'طبيعي') => { const ex = cart.find(l => l.p.id === pr.id && l.v === v); ex ? ex.q += q : cart.push({ p: pr, q, v }); };
   const add = (pr, q = 1) => {
     const v = location.hash === '#product' && pr === current ? $('input[name="wood"]:checked').value : 'طبيعي';
-    const ex = cart.find(l => l.p.id === pr.id && l.v === v);
-    ex ? ex.q += q : cart.push({ p: pr, q, v });
-    renderCart(); openD('cart');
+    put(pr, q, v); renderCart(); openD('cart');
   };
+
+  /* Build-your-set bundle */
+  const BUNDLE = [1, 7, 4, 5, 3, 2];
+  const bundleOn = new Set([1, 7, 4]);
+  const renderBundle = () => {
+    $('[data-bundle]').innerHTML = BUNDLE.map(id => { const pr = byId(id); const on = bundleOn.has(id);
+      return `<li><label class="bitem${on ? ' is-on' : ''}"><input type="checkbox" data-bid="${id}" ${on ? 'checked' : ''}><span class="bitem__img">${img(pr, 0, 400)}<span class="bitem__tick">${icon('plus')}</span></span><span class="bitem__name">${pr.t}</span><span class="num bitem__price">${money(pr.p)}</span></label></li>`; }).join('');
+    const sub = [...bundleOn].reduce((a, id) => a + byId(id).p, 0);
+    const ok = bundleOn.size >= BUNDLE_MIN, total = ok ? Math.round(sub * (1 - BUNDLE_OFF)) : sub;
+    $('[data-bundle-count]').textContent = `${bundleOn.size} قطع مختارة`;
+    $('[data-bundle-was]').textContent = ok ? money(sub) : '';
+    $('[data-bundle-total]').textContent = money(total);
+    $('[data-bundle-hint]').textContent = ok ? `وفّرت ${money(sub - total)}` : `اختار ${BUNDLE_MIN - bundleOn.size} كمان عشان الخصم`;
+    $('[data-bundle-add]').disabled = !bundleOn.size;
+  };
+  document.addEventListener('change', e => { const b = e.target.closest('[data-bid]'); if (b) { b.checked ? bundleOn.add(+b.dataset.bid) : bundleOn.delete(+b.dataset.bid); renderBundle(); } });
+  renderBundle();
   renderCart();
 
   document.addEventListener('click', e => {
     const t = e.target;
     const o = t.closest('[data-open]'); if (o) { e.preventDefault(); openD(o.dataset.open); return; }
     if (t.closest('[data-close]') || t === scrim) closeD();
-    const pl = t.closest('[data-product]'); if (pl) renderProduct(P.find(p => p.id === +pl.dataset.product));
+    const pl = t.closest('[data-product]'); if (pl) { pairOn = {}; renderProduct(byId(pl.dataset.product)); }
     const a = t.closest('[data-add]'); if (a) { e.preventDefault(); add(P.find(p => p.id === +a.dataset.add)); }
     if (t.closest('[data-add-current]')) add(current, Math.max(1, +$('[data-qty]').value || 1));
     const st = t.closest('[data-step]'); if (st) { const q = $('[data-qty]'); q.value = Math.max(1, (+q.value || 1) + +st.dataset.step); }
@@ -134,6 +200,8 @@
     const qd = t.closest('[data-q]'); if (qd) showQuote(+qd.dataset.q);
     const ln = t.closest('[data-line]'); if (ln) { const l = cart[+ln.dataset.line]; l.q += +ln.dataset.d; cart = cart.filter(x => x.q > 0); renderCart(); }
     const rm = t.closest('[data-rm]'); if (rm) { cart.splice(+rm.dataset.rm, 1); renderCart(); }
+    if (t.closest('[data-bundle-add]')) { bundleOn.forEach(id => put(byId(id))); renderCart(); openD('cart'); }
+    if (t.closest('[data-pair-add]')) { [current.id, ...PAIRS[current.id]].filter(id => id === current.id || pairOn[id]).forEach(id => put(byId(id), 1, id === current.id ? $('input[name="wood"]:checked').value : 'طبيعي')); renderCart(); openD('cart'); }
     if (t.closest('[data-checkout]')) toast('دي نسخة عرض للتصميم — الدفع هيشتغل على Shopify');
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeD(); });
