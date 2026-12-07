@@ -163,11 +163,11 @@
   const header = $('[data-header]');
   addEventListener('scroll', () => { header.classList.toggle('is-scrolled', scrollY > 10); stickyCheck(); }, { passive: true });
   const items = $$('.announcement__item'); let ai = 0;
-  setInterval(() => { items[ai].classList.remove('is-active'); ai = (ai + 1) % items.length; items[ai].classList.add('is-active'); }, 4000);
+  if (items.length > 1) setInterval(() => { items[ai].classList.remove('is-active'); ai = (ai + 1) % items.length; items[ai].classList.add('is-active'); }, 4000);
   const end = new Date('2027-02-08T00:00:00+02:00').getTime();
   const tick = () => { let s = Math.max(0, (end - Date.now()) / 1000 | 0); const d = s / 86400 | 0; s -= d * 86400; const h = s / 3600 | 0; s -= h * 3600; const m = s / 60 | 0; s -= m * 60;
     const set = (k, v) => $$(`[data-cd="${k}"]`).forEach(n => n.textContent = String(v).padStart(2, '0')); set('d', d); set('h', h); set('m', m); set('s', s); };
-  tick(); setInterval(tick, 1000);
+  if (document.querySelector('[data-cd]')) { tick(); setInterval(tick, 1000); }
   function stickyCheck() {
     const bar = $('[data-sticky-atc]'), atc = $('[data-atc]');
     const show = location.hash === '#product' && atc.getBoundingClientRect().bottom < 0;

@@ -5,17 +5,32 @@
     "announcement": {
       "type": "announcement-bar",
       "blocks": {
-        "a1": { "type": "message", "settings": { "text": "الدفع عند الاستلام متاح في كل المحافظات", "icon": "cash" } },
-        "a2": { "type": "message", "settings": { "text": "شحن مجاني للطلبات فوق ١٥٠٠ ج.م", "icon": "truck" } },
-        "a3": { "type": "message", "settings": { "text": "المجموعة الرمضانية نزلت — كميات محدودة", "icon": "moon", "link": "shopify://collections/all" } }
+        "a1": {
+          "type": "message",
+          "settings": {
+            "text": "شحن مجاني فوق ١٥٠٠ ج.م · الدفع عند الاستلام",
+            "icon": "truck"
+          }
+        }
       },
-      "block_order": ["a1", "a2", "a3"],
-      "settings": { "interval": 4 }
+      "block_order": [
+        "a1"
+      ],
+      "settings": {
+        "interval": 4
+      }
     },
     "header": {
       "type": "header",
-      "settings": { "menu": "main-menu", "show_wordmark": true, "nav_badge": "جديد" }
+      "settings": {
+        "menu": "main-menu",
+        "show_wordmark": true,
+        "nav_badge": ""
+      }
     }
   },
-  "order": ["announcement", "header"]
+  "order": [
+    "announcement",
+    "header"
+  ]
 }
