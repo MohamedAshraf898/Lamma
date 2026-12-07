@@ -135,6 +135,7 @@ html[dir="rtl"] .link-arrow:hover .icon { transform: scaleX(-1) translateX(4px);
 .announcement__item { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s var(--ease); text-align: center; padding-inline: 12px; }
 .announcement__item.is-active { opacity: 1; transform: none; position: relative; }
 .announcement__item .icon { width: 16px; height: 16px; color: var(--c-gold); }
+@media (max-width: 749px) { .announcement__item { font-size: 13px; white-space: nowrap; } }
 .announcement__item a { text-decoration: underline; text-underline-offset: 3px; color: #fff; }
 
 /* ==========================================================================
