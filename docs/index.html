@@ -58,7 +58,7 @@
     </div>
     <a href="#home" class="logo" aria-label="لَمّة — الرئيسية"><img src="lamma-mark-brown.png" alt="" width="17" height="42"><span>LAMMA</span></a>
     <div class="header__end">
-      <a href="#shop" class="hide-sm" aria-label="بحث"><svg class="icon"><use href="#i-search"/></svg></a>
+      <button data-open="search" aria-label="بحث"><svg class="icon"><use href="#i-search"/></svg></button>
       <a href="#" class="cartlink" data-open="cart"><span class="hide-sm">السلة</span><svg class="icon"><use href="#i-cart"/></svg><span class="num" data-count>(0)</span></a>
     </div>
   </div>
@@ -96,9 +96,9 @@
     <div class="wrap">
       <div class="head"><div><p class="eyebrow">تسوّق حسب الركن</p><h2 class="title">لكل ركن في البيت لمّته</h2></div><a href="#shop" class="textlink hide-sm">كل القطع <svg class="icon icon--arrow"><use href="#i-arrow"/></svg></a></div>
       <div class="tiles">
-        <a href="#shop" class="tile"><div class="tile__img" data-tile="dates"></div><div class="tile__cap"><h3>السفرة</h3><span>صواني، أطباق التمر، حامل المياه</span></div></a>
-        <a href="#shop" class="tile"><div class="tile__img" data-tile="lantern"></div><div class="tile__cap"><h3>الإضاءة</h3><span>فوانيس بنقشة مشربية</span></div></a>
-        <a href="#shop" class="tile"><div class="tile__img" data-tile="rehl"></div><div class="tile__cap"><h3>ركن الهدوء</h3><span>حامل المصحف والمبخرة</span></div></a>
+        <a href="#shop" class="tile" data-filter="table"><div class="tile__img" data-tile="dates"></div><div class="tile__cap"><h3>السفرة</h3><span>صواني، أطباق التمر، حامل المياه</span></div></a>
+        <a href="#shop" class="tile" data-filter="light"><div class="tile__img" data-tile="lantern"></div><div class="tile__cap"><h3>الإضاءة والزينة</h3><span>الفانوس وتقويم رمضان</span></div></a>
+        <a href="#shop" class="tile" data-filter="calm"><div class="tile__img" data-tile="rehl"></div><div class="tile__cap"><h3>ركن الهدوء</h3><span>حامل المصحف والمبخرة</span></div></a>
       </div>
     </div>
   </section>
@@ -106,6 +106,12 @@
   <section class="section" id="shop">
     <div class="wrap">
       <div class="head head--center"><div><p class="eyebrow">٨ قطع</p><h2 class="title">المجموعة الرمضانية</h2></div></div>
+      <div class="chips" role="tablist" aria-label="تصفية القطع">
+        <button role="tab" data-filter="all" aria-selected="true">الكل <span class="num">8</span></button>
+        <button role="tab" data-filter="table" aria-selected="false">السفرة <span class="num">4</span></button>
+        <button role="tab" data-filter="light" aria-selected="false">الإضاءة والزينة <span class="num">2</span></button>
+        <button role="tab" data-filter="calm" aria-selected="false">ركن الهدوء <span class="num">2</span></button>
+      </div>
       <div class="grid" data-grid></div>
     </div>
   </section>
@@ -329,6 +335,14 @@
 </div>
 
 <div class="scrim" data-scrim></div>
+
+<div class="drawer drawer--top" id="search" role="dialog" aria-label="بحث">
+  <div class="wrap search">
+    <div class="search__bar"><svg class="icon"><use href="#i-search"/></svg><input type="search" placeholder="بتدوّر على إيه؟ فانوس، تمر، مبخرة…" aria-label="بحث" data-q-input><button data-close aria-label="إغلاق"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <p class="search__hint" data-q-hint>الأكثر بحثاً</p>
+    <div class="search__res" data-q-res></div>
+  </div>
+</div>
 
 <aside class="drawer drawer--start" id="menu" aria-label="القائمة">
   <div class="drawer__head"><span>القائمة</span><button data-close aria-label="إغلاق"><svg class="icon"><use href="#i-close"/></svg></button></div>

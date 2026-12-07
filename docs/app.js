@@ -13,6 +13,7 @@
   const R = { 1: [4.9, 48], 2: [4.8, 31], 3: [4.9, 22], 4: [4.8, 27], 5: [5.0, 14], 6: [4.7, 19], 7: [4.9, 36], 8: [4.8, 12] };
   const PAIRS = { 1: [7, 3], 2: [3, 1], 3: [2, 1], 4: [7, 5], 5: [4, 7], 6: [1, 7], 7: [4, 5], 8: [4, 7] };
   const BUNDLE_MIN = 3, BUNDLE_OFF = .10;
+  const CAT = { 1: 'light', 6: 'light', 2: 'calm', 3: 'calm', 4: 'table', 5: 'table', 7: 'table', 8: 'table' };
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const money = n => `${n.toLocaleString('en-US')} ج.م`;
@@ -34,7 +35,7 @@
   setInterval(() => { barItems[bi].classList.remove('is-on'); bi = (bi + 1) % barItems.length; barItems[bi].classList.add('is-on'); }, 4500);
   /* Photos: Unsplash (free licence), served from their CDN */
   const src = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`;
-  const photo = (id, w = 700, alt = '', eager = false) => `<img class="ph" src="${src(id, w)}" srcset="${src(id, Math.round(w / 2))} ${Math.round(w / 2)}w, ${src(id, w)} ${w}w, ${src(id, w * 2)} ${w * 2}w" sizes="(max-width: 899px) 100vw, 50vw" alt="${alt}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+  const photo = (id, w = 700, alt = '', eager = false) => `<img class="ph" onload="this.classList.add('is-in')" src="${src(id, w)}" srcset="${src(id, Math.round(w / 2))} ${Math.round(w / 2)}w, ${src(id, w)} ${w}w, ${src(id, w * 2)} ${w * 2}w" sizes="(max-width: 899px) 100vw, 50vw" alt="${alt}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
   const img = (pr, i = 0, w = 700) => photo(pr.ph[i], w, pr.t);
 
   $('[data-stage]').innerHTML = photo('1612176894219-8493bf9b9b1c', 1200, 'فانوس رمضان مضيء', true);
@@ -44,11 +45,15 @@
   const card = pr => {
     const off = pr.c ? Math.round((pr.c - pr.p) * 100 / pr.c) : 0;
     return `<article class="card">
-    <div class="card__img">${img(pr)}${pr.flag ? `<span class="card__flag">${pr.flag}</span>` : ''}${off ? `<span class="card__off num">−${off}%</span>` : ''}<button class="btn card__add" data-add="${pr.id}">أضف للسلة</button><button class="card__plus" data-add="${pr.id}" aria-label="أضف ${pr.t} للسلة">${icon('plus')}</button></div>
+    <div class="card__img">${img(pr)}<span class="card__alt">${img(pr, 1)}</span>${pr.flag ? `<span class="card__flag">${pr.flag}</span>` : ''}${off ? `<span class="card__off num">−${off}%</span>` : ''}<button class="btn card__add" data-add="${pr.id}">أضف للسلة</button><button class="card__plus" data-add="${pr.id}" aria-label="أضف ${pr.t} للسلة">${icon('plus')}</button></div>
     <div class="card__info"><h3 class="card__name"><a href="#product" data-product="${pr.id}">${pr.t}</a></h3><p class="card__rate">${stars()}<span class="num">${R[pr.id][0].toFixed(1)}</span><span class="num">(${R[pr.id][1]})</span></p><p class="price${pr.c ? ' price--sale' : ''}">${priceHtml(pr)}</p></div>
   </article>`;
   };
-  $('[data-grid]').innerHTML = P.map(card).join('');
+  const renderGrid = (f = 'all') => {
+    $('[data-grid]').innerHTML = P.filter(p => f === 'all' || CAT[p.id] === f).map(card).join('');
+    $$('.chips [data-filter]').forEach(c => c.setAttribute('aria-selected', c.dataset.filter === f));
+  };
+  renderGrid();
 
   /* Product view */
   let current = P[0];
@@ -112,9 +117,20 @@
   $('[data-quote-text]').textContent = Q[0][0]; $('[data-quote-name]').textContent = Q[0][1];
   showQuote(0);
 
+  /* Search */
+  const qIn = $('[data-q-input]'), qRes = $('[data-q-res]'), qHint = $('[data-q-hint]');
+  const norm = t => t.replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/[\u064B-\u0652]/g, '').toLowerCase();
+  const runSearch = () => {
+    const q = norm(qIn.value.trim());
+    const list = q ? P.filter(p => norm(p.t + ' ' + p.s).includes(q)) : [1, 7, 3].map(byId);
+    qHint.textContent = q ? (list.length ? `${list.length} نتيجة` : 'مفيش نتايج — جرّب «فانوس» أو «تمر»') : 'الأكثر بحثاً';
+    qRes.innerHTML = list.map(p => `<a href="#product" class="sres" data-product="${p.id}" data-close><span class="sres__img">${img(p, 0, 160)}</span><span class="sres__name">${p.t}</span><span class="num sres__price">${money(p.p)}</span></a>`).join('');
+  };
+  qIn.addEventListener('input', runSearch); runSearch();
+
   /* Drawers */
   const scrim = $('[data-scrim]');
-  const openD = id => { closeD(); $('#' + id).classList.add('is-on'); scrim.classList.add('is-on'); document.body.classList.add('lock'); };
+  const openD = id => { closeD(); $('#' + id).classList.add('is-on'); scrim.classList.add('is-on'); document.body.classList.add('lock'); if (id === 'search') setTimeout(() => qIn.focus(), 250); };
   const closeD = () => { $$('.drawer.is-on').forEach(d => d.classList.remove('is-on')); scrim.classList.remove('is-on'); document.body.classList.remove('lock'); };
 
   /* Toast */
@@ -141,7 +157,7 @@
   };
   const renderCart = () => {
     const t = totals();
-    $$('[data-count]').forEach(c => c.textContent = `(${t.count})`);
+    $$('[data-count]').forEach(c => { if (c.textContent !== `(${t.count})`) { c.textContent = `(${t.count})`; c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); } });
     const body = $('[data-cart]'), foot = $('[data-cart-foot]');
     if (!t.count) {
       body.innerHTML = `<div class="empty"><img src="lamma-mark-brown.png" alt="" width="37" height="90"><p>سلتك فاضية لسه.</p><a href="#shop" class="btn" data-close>تسوّق المجموعة</a></div>`;
@@ -193,6 +209,7 @@
     const t = e.target;
     const o = t.closest('[data-open]'); if (o) { e.preventDefault(); openD(o.dataset.open); return; }
     if (t.closest('[data-close]') || t === scrim) closeD();
+    const fl = t.closest('[data-filter]'); if (fl) { renderGrid(fl.dataset.filter); if (fl.classList.contains('tile')) { e.preventDefault(); $('#shop').scrollIntoView({ behavior: 'smooth' }); } }
     const pl = t.closest('[data-product]'); if (pl) { pairOn = {}; renderProduct(byId(pl.dataset.product)); }
     const a = t.closest('[data-add]'); if (a) { e.preventDefault(); add(P.find(p => p.id === +a.dataset.add)); }
     if (t.closest('[data-add-current]')) add(current, Math.max(1, +$('[data-qty]').value || 1));
