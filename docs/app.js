@@ -35,7 +35,9 @@
   setInterval(() => { barItems[bi].classList.remove('is-on'); bi = (bi + 1) % barItems.length; barItems[bi].classList.add('is-on'); }, 4500);
   /* Photos: Unsplash (free licence), served from their CDN */
   const src = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=72`;
-  const photo = (id, w = 700, alt = '', eager = false) => `<img class="ph" onload="this.classList.add('is-in')" src="${src(id, w)}" srcset="${src(id, Math.round(w / 2))} ${Math.round(w / 2)}w, ${src(id, w)} ${w}w, ${src(id, w * 2)} ${w * 2}w" sizes="(max-width: 899px) 100vw, 50vw" alt="${alt}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+  const WIDTHS = [240, 400, 600, 900, 1200, 1600];
+  const SIZES = { 120: '60px', 160: '80px', 200: '80px', 400: '(max-width: 899px) 34vw, 16vw', 700: '(max-width: 599px) 50vw, (max-width: 899px) 50vw, 25vw', 1000: '(max-width: 899px) 100vw, 50vw', 1200: '(max-width: 899px) 100vw, 50vw' };
+  const photo = (id, w = 700, alt = '', eager = false) => `<img class="ph" onload="this.classList.add('is-in')" src="${src(id, Math.min(w, 900))}" srcset="${WIDTHS.filter(x => x <= w * 2).map(x => `${src(id, x)} ${x}w`).join(', ')}" sizes="${SIZES[w] || '50vw'}" alt="${alt}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
   const img = (pr, i = 0, w = 700) => photo(pr.ph[i], w, pr.t);
 
   $('[data-stage]').innerHTML = photo('1612176894219-8493bf9b9b1c', 1200, 'فانوس رمضان مضيء', true);
