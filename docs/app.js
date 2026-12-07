@@ -85,7 +85,7 @@
     const total = picked.reduce((a, id) => a + byId(id).p, 0);
     $('[data-pair]').innerHTML = `<p class="pair__title">بيتطلبوا مع بعض</p><ul>${ids.map(id => { const pr = byId(id); const me = id === current.id;
       return `<li><label><input type="checkbox" data-pair-id="${id}" ${me || pairOn[id] ? 'checked' : ''} ${me ? 'disabled' : ''}><span class="pair__img">${img(pr, 0, 120)}</span><span class="pair__name">${me ? 'القطعة دي: ' : ''}${pr.t}</span><span class="num">${money(pr.p)}</span></label></li>`; }).join('')}</ul>
-      <div class="pair__foot"><span>الإجمالي <b class="num">${money(total)}</b></span><button class="textlink" data-pair-add>أضف ${picked.length === 1 ? 'القطعة' : `الـ${picked.length} قطع`} للسلة</button></div>`;
+      <div class="pair__foot"><span>الإجمالي <b class="num">${money(total)}</b></span><button class="btn btn--line" data-pair-add>أضف ${picked.length === 1 ? 'القطعة' : `الـ${picked.length} قطع`} للسلة</button></div>`;
   }
   document.addEventListener('change', e => { const c = e.target.closest('[data-pair-id]'); if (c) { pairOn[c.dataset.pairId] = c.checked; renderPair(); } });
   renderProduct(P[0]);
@@ -152,13 +152,14 @@
     const ups = P.filter(p => !cart.some(l => l.p.id === p.id)).slice(0, 2);
     body.innerHTML = `<div class="ship"><p>${left > 0 ? `فاضلك <span class="num">${money(left)}</span> على الشحن المجاني` : 'الشحن عليك مجاناً'}</p><div class="ship__track"><div class="ship__fill" style="width:${pct}%"></div></div></div>${nudge}` +
       cart.map((l, i) => `<div class="line"><div class="line__img">${img(l.p, 0, 200)}</div><div>
-        <div class="line__top"><span>${l.p.t}</span><span class="num">${l.p.c ? `<s>${money(l.p.c * l.q)}</s> ` : ''}${money(l.p.p * l.q)}</span></div>
+        <div class="line__top"><span>${l.p.t}</span><span class="num line__price">${money(l.p.p * l.q)}${l.p.c ? `<s>${money(l.p.c * l.q)}</s>` : ''}</span></div>
         <p class="line__sub">خشب ${l.v}</p>
         <div class="line__bottom"><div class="qty qty--sm"><button data-line="${i}" data-d="-1" aria-label="تقليل">${icon('minus')}</button><input value="${l.q}" readonly aria-label="الكمية"><button data-line="${i}" data-d="1" aria-label="زيادة">${icon('plus')}</button></div><button class="line__rm" data-rm="${i}">إزالة</button></div>
       </div></div>`).join('') +
       (ups.length ? `<div class="ups"><p class="ups__title">تكمّل اللمّة</p>${ups.map(p => `<div class="ups__item"><span class="ups__img">${img(p, 0, 120)}</span><span class="ups__name">${p.t}<span class="num">${money(p.p)}</span></span><button class="ups__add" data-add="${p.id}" aria-label="أضف ${p.t}">${icon('plus')}</button></div>`).join('')}</div>` : '') +
       `<label class="wrapopt"><input type="checkbox" data-wrap ${wrap ? 'checked' : ''}><span>غلّفها هدية مع كارت إهداء <em>مجاناً</em></span></label>`;
-    $('[data-sums]').innerHTML = `<p><span>المجموع</span><span class="num">${money(t.sub)}</span></p>${t.off ? `<p class="sums__off"><span>خصم الطقم ١٠٪</span><span class="num">−${money(t.off)}</span></p>` : ''}<p><span>الشحن</span><span>${left > 0 ? 'بيتحسب في الخطوة الجاية' : 'مجاناً'}</span></p>${t.saved > 0 ? `<p class="sums__saved"><span>إنت وفّرت</span><span class="num">${money(t.saved)}</span></p>` : ''}`;
+    $('[data-sums]').innerHTML = `${t.off ? `<p><span>المجموع</span><span class="num">${money(t.sub)}</span></p><p class="sums__off"><span>خصم الطقم ١٠٪</span><span class="num">−${money(t.off)}</span></p>` : ''}${t.saved > 0 ? `<p class="sums__saved"><span>إنت وفّرت</span><span class="num">${money(t.saved)}</span></p>` : ''}`;
+    $('[data-sums]').hidden = !t.off && !(t.saved > 0);
     $('[data-total]').textContent = money(t.total);
     $('[data-eta-short]').textContent = etaShort;
     foot.hidden = false;
