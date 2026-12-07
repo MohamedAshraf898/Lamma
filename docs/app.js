@@ -45,7 +45,7 @@
   const card = pr => {
     const off = pr.c ? Math.round((pr.c - pr.p) * 100 / pr.c) : 0;
     return `<article class="card">
-    <div class="card__img">${img(pr)}<span class="card__alt">${img(pr, 1)}</span>${pr.flag ? `<span class="card__flag">${pr.flag}</span>` : ''}${off ? `<span class="card__off num">−${off}%</span>` : ''}<button class="btn card__add" data-add="${pr.id}">أضف للسلة</button><button class="card__plus" data-add="${pr.id}" aria-label="أضف ${pr.t} للسلة">${icon('plus')}</button></div>
+    <div class="card__img">${img(pr)}<span class="card__alt">${img(pr, 1)}</span>${pr.flag ? `<span class="card__flag">${pr.flag}</span>` : ''}${off && !pr.flag ? `<span class="card__off num">−${off}%</span>` : ''}<button class="btn card__add" data-add="${pr.id}">أضف للسلة</button><button class="card__plus" data-add="${pr.id}" aria-label="أضف ${pr.t} للسلة">${icon('plus')}</button></div>
     <div class="card__info"><h3 class="card__name"><a href="#product" data-product="${pr.id}">${pr.t}</a></h3><p class="card__rate">${stars()}<span class="num">${R[pr.id][0].toFixed(1)}</span><span class="num">(${R[pr.id][1]})</span></p><p class="price${pr.c ? ' price--sale' : ''}">${priceHtml(pr)}</p></div>
   </article>`;
   };
