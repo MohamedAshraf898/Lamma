@@ -28,7 +28,7 @@
   const img = (pr, bg = pr.bg) => `<svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="200" height="250" fill="${bg}"/><ellipse cx="100" cy="214" rx="58" ry="5" fill="${D}" opacity=".1"/><g transform="translate(20 22) scale(.8)">${art[pr.a]}</g></svg>`;
 
   /* Hero: one object, a quiet arch behind it */
-  $('[data-stage]').innerHTML = `<svg viewBox="-160 -10 520 340" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  $('[data-stage]').innerHTML = `<svg data-stage-svg viewBox="-260 -50 720 420" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <rect x="-400" y="-100" width="1000" height="600" fill="#EDE2D0"/>
     <g class="stage__obj">
       <path d="M40 260V110a60 60 0 0 1 120 0v150" fill="#E5D6BE"/>
@@ -36,6 +36,9 @@
       <ellipse cx="100" cy="214" rx="46" ry="4" fill="${D}" opacity=".12"/>
       ${art.lantern}
     </g></svg>`;
+
+  const fitStage = () => $('[data-stage-svg]').setAttribute('viewBox', innerWidth < 900 ? '-50 10 300 276' : '-260 -50 720 420');
+  fitStage(); addEventListener('resize', fitStage);
 
   /* Cards */
   const priceHtml = pr => `<span>${money(pr.p)}</span>${pr.c ? `<s>${money(pr.c)}</s>` : ''}`;
