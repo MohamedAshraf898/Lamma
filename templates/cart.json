@@ -1,0 +1,1 @@
+{ "sections": { "main": { "type": "main-cart", "settings": {} }, "featured": { "type": "featured-collection", "settings": { "eyebrow": "كمّل اللمّة", "title": "ممكن يعجبك كمان", "text": "", "limit": 4, "columns": "4", "mobile_scroll": true, "background": "white" } } }, "order": ["main", "featured"] }

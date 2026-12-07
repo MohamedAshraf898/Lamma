@@ -1,0 +1,25 @@
+{%- comment -%} Usage: {% render 'price', product: product, variant: variant, size: 'lg', show_save: true %} {%- endcomment -%}
+{%- liquid
+  assign target = variant | default: product.selected_or_first_available_variant
+  assign price = target.price
+  assign compare = target.compare_at_price
+  assign on_sale = false
+  if compare > price
+    assign on_sale = true
+    assign saving = compare | minus: price
+    assign pct = saving | times: 100.0 | divided_by: compare | round
+    assign saving_money = saving | money
+  endif
+  assign from_money = product.price_min | money
+-%}
+<div class="price{% if on_sale %} price--on-sale{% endif %}{% if size %} price--{{ size }}{% endif %}" data-price>
+  {%- if product.price_varies and variant == blank and size != 'lg' -%}
+    <span class="price__current">{{ 'products.from' | t: price: from_money }}</span>
+  {%- else -%}
+    <span class="price__current">{{ price | money }}</span>
+  {%- endif -%}
+  {%- if on_sale -%}
+    <s class="price__compare">{{ compare | money }}</s>
+    {%- if show_save -%}<span class="price__save">{{ 'products.save' | t: amount: saving_money }} · {{ pct }}%</span>{%- endif -%}
+  {%- endif -%}
+</div>

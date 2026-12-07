@@ -1,0 +1,8 @@
+<article class="container">
+  <div class="page-head"><p class="eyebrow">{{ article.published_at | date: '%-d/%-m/%Y' }}</p><h1 class="h2">{{ article.title }}</h1></div>
+  {%- if article.image -%}<div style="max-width: 960px; margin: 0 auto 40px; border-radius: var(--radius-lg); overflow: hidden">{{ article.image | image_url: width: 1600 | image_tag: sizes: '960px', widths: '600, 960, 1600' }}</div>{%- endif -%}
+  <div class="page-body rte">{{ article.content }}</div>
+</article>
+{% schema %}
+{ "name": "Article", "settings": [] }
+{% endschema %}

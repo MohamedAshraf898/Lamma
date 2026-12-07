@@ -1,0 +1,13 @@
+<div class="container">
+  <div class="empty-state" style="padding-block: var(--section-space)">
+    <img src="{{ 'lamma-mark-brown.png' | asset_url }}" alt="" width="80" height="196">
+    <p class="eyebrow">404</p>
+    <h1 class="h2">{{ 'general.not_found_title' | t }}</h1>
+    <p class="lead">{{ 'general.not_found_text' | t }}</p>
+    <a href="{{ routes.all_products_collection_url }}" class="btn">{{ 'general.shop_now' | t }} {% render 'icon', name: 'arrow', class: 'icon--arrow' %}</a>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "404", "settings": [] }
+{% endschema %}

@@ -1,0 +1,75 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "LAMMA",
+    "theme_version": "1.0.0",
+    "theme_author": "Araby Brand",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
+  },
+  {
+    "name": "Brand & logo",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo (dark, for light backgrounds)", "info": "Leave empty to use the built-in LAMMA calligraphy mark." },
+      { "type": "image_picker", "id": "logo_light", "label": "Logo (light, for dark backgrounds)" },
+      { "type": "range", "id": "logo_height", "min": 28, "max": 90, "step": 2, "unit": "px", "label": "Logo height", "default": 54 },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "paragraph", "content": "Brand ratio: 60% brown, 20% sand, 10% white, 10% gold." },
+      { "type": "color", "id": "color_brown", "label": "Primary brown", "default": "#7A4B2E" },
+      { "type": "color", "id": "color_espresso", "label": "Deep espresso (dark sections)", "default": "#2A1A10" },
+      { "type": "color", "id": "color_ink", "label": "Text ink", "default": "#3B2416" },
+      { "type": "color", "id": "color_sand", "label": "Sand", "default": "#E3CFAF" },
+      { "type": "color", "id": "color_cream", "label": "Page background", "default": "#F8F2E8" },
+      { "type": "color", "id": "color_gold", "label": "Gold accent", "default": "#D4AF37" },
+      { "type": "color", "id": "color_sale", "label": "Sale / urgency", "default": "#B5482B" }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      { "type": "range", "id": "page_width", "min": 1100, "max": 1600, "step": 20, "unit": "px", "label": "Page width", "default": 1320 },
+      { "type": "range", "id": "card_radius", "min": 0, "max": 28, "step": 2, "unit": "px", "label": "Corner radius", "default": 16 }
+    ]
+  },
+  {
+    "name": "Conversion",
+    "settings": [
+      { "type": "header", "content": "Free shipping bar" },
+      { "type": "checkbox", "id": "free_shipping_enable", "label": "Show free shipping progress in cart", "default": true },
+      { "type": "number", "id": "free_shipping_threshold", "label": "Free shipping threshold (store currency)", "default": 1500 },
+      { "type": "header", "content": "Trust" },
+      { "type": "text", "id": "trust_1", "label": "Trust point 1", "default": "الدفع عند الاستلام" },
+      { "type": "text", "id": "trust_2", "label": "Trust point 2", "default": "توصيل لكل المحافظات خلال ٢–٥ أيام" },
+      { "type": "text", "id": "trust_3", "label": "Trust point 3", "default": "استبدال واسترجاع خلال ١٤ يوم" },
+      { "type": "text", "id": "trust_4", "label": "Trust point 4", "default": "خشب معالج ضد الرطوبة" },
+      { "type": "header", "content": "Product page" },
+      { "type": "range", "id": "low_stock_threshold", "min": 0, "max": 30, "step": 1, "label": "Show “only X left” below", "default": 8, "info": "Only shows when inventory is tracked. 0 = off." },
+      { "type": "range", "id": "delivery_min_days", "min": 0, "max": 14, "step": 1, "label": "Delivery estimate from (days)", "default": 2 },
+      { "type": "range", "id": "delivery_max_days", "min": 1, "max": 21, "step": 1, "label": "Delivery estimate to (days)", "default": 5 },
+      { "type": "header", "content": "Cart" },
+      { "type": "collection", "id": "cart_upsell_collection", "label": "Cart drawer: “complete your set” collection" },
+      { "type": "checkbox", "id": "cart_gift_note", "label": "Show gift note field", "default": true }
+    ]
+  },
+  {
+    "name": "WhatsApp",
+    "settings": [
+      { "type": "text", "id": "whatsapp_number", "label": "WhatsApp number (international, digits only)", "info": "Example: 201000000000" },
+      { "type": "text", "id": "whatsapp_message", "label": "Prefilled message", "default": "أهلاً لَمّة، عندي سؤال عن منتج" },
+      { "type": "checkbox", "id": "whatsapp_float", "label": "Show floating WhatsApp button", "default": true }
+    ]
+  },
+  {
+    "name": "Social",
+    "settings": [
+      { "type": "text", "id": "social_instagram", "label": "Instagram URL" },
+      { "type": "text", "id": "social_tiktok", "label": "TikTok URL" },
+      { "type": "text", "id": "social_facebook", "label": "Facebook URL" }
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ shop.name }} — Gift card</title>
+  {% render 'theme-styles' %}
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Zain:wght@400;800&display=swap" rel="stylesheet">
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+</head>
+<body>
+  <div class="container empty-state" style="padding-block: 80px">
+    <img src="{{ 'lamma-mark-brown.png' | asset_url }}" alt="{{ shop.name }}" width="70" height="170">
+    <h1 class="h2">{{ gift_card.balance | money }}</h1>
+    <p class="lead">{{ gift_card.code | format_code }}</p>
+    <a class="btn" href="{{ shop.url }}">{{ shop.name }}</a>
+  </div>
+</body>
+</html>

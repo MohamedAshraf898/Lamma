@@ -1,0 +1,38 @@
+<section class="usp">
+  <div class="container">
+    <ul class="usp__list">
+      {%- for block in section.blocks -%}
+        <li class="usp__item" {{ block.shopify_attributes }}>
+          <span class="usp__icon">{% render 'icon', name: block.settings.icon %}</span>
+          <span>
+            <span class="usp__title">{{ block.settings.title }}</span><br>
+            <span class="usp__text">{{ block.settings.text }}</span>
+          </span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Trust bar",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "item", "name": "Item",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "cash", "options": [
+          { "value": "cash", "label": "Cash" }, { "value": "truck", "label": "Truck" }, { "value": "return", "label": "Return" },
+          { "value": "drop", "label": "Moisture" }, { "value": "shield", "label": "Shield" }, { "value": "gift", "label": "Gift" },
+          { "value": "assemble", "label": "Assemble" }, { "value": "gem", "label": "Gem" }
+        ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "الدفع عند الاستلام" },
+        { "type": "text", "id": "text", "label": "Text", "default": "ادفع لما الطلب يوصلك" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "Trust bar", "blocks": [{ "type": "item" }, { "type": "item" }, { "type": "item" }, { "type": "item" }] }]
+}
+{% endschema %}

@@ -1,0 +1,71 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        {% render 'logo', kind: 'full', variant: 'light', height: 200, loading: 'lazy' %}
+        <p>{{ section.settings.about }}</p>
+        <div class="footer__social">
+          {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{% render 'icon', name: 'instagram' %}</a>{%- endif -%}
+          {%- if settings.social_tiktok != blank -%}<a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener" aria-label="TikTok">{% render 'icon', name: 'tiktok' %}</a>{%- endif -%}
+          {%- if settings.social_facebook != blank -%}<a href="{{ settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook">{% render 'icon', name: 'facebook' %}</a>{%- endif -%}
+          {%- if settings.whatsapp_number != blank -%}<a href="https://wa.me/{{ settings.whatsapp_number }}" target="_blank" rel="noopener" aria-label="WhatsApp">{% render 'icon', name: 'whatsapp' %}</a>{%- endif -%}
+        </div>
+      </div>
+
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}>
+          {%- case block.type -%}
+            {%- when 'menu' -%}
+              <h3>{{ block.settings.title }}</h3>
+              <ul class="footer__links">
+                {%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}
+              </ul>
+            {%- when 'text' -%}
+              <h3>{{ block.settings.title }}</h3>
+              <div class="rte">{{ block.settings.text }}</div>
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="footer__bottom">
+      {%- assign year = 'now' | date: '%Y' -%}
+      <p>{{ 'footer.copyright' | t: year: year, shop: shop.name }}</p>
+      <div class="payment-icons">
+        <span class="footer__cod">{% render 'icon', name: 'cash' %} {{ settings.trust_1 }}</span>
+        {%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag }}{%- endfor -%}
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer__cod .icon { width: 14px; height: 14px; }
+</style>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "section-footer",
+  "settings": [
+    { "type": "textarea", "id": "about", "label": "About text", "default": "براند مصري بيحوّل التصميم لقطع منزلية حقيقية — تتفك، تتركب، وتتلم." }
+  ],
+  "blocks": [
+    {
+      "type": "menu", "name": "Menu",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "تسوّق" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    },
+    {
+      "type": "text", "name": "Text",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading", "default": "تواصل معنا" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>متاحين من ١٠ ص لـ ١٠ م<br>القاهرة، مصر</p>" }
+      ]
+    }
+  ],
+  "max_blocks": 3
+}
+{% endschema %}

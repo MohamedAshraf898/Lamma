@@ -1,0 +1,46 @@
+<div class="container">
+  <div class="page-head" style="padding-block-end: 0"><h1 class="h2">{{ 'cart.title' | t }}</h1></div>
+  {%- if cart.item_count > 0 -%}
+    <div class="cart-page">
+      <div>
+        {% render 'free-shipping-bar' %}
+        {% render 'cart-lines' %}
+      </div>
+      <aside class="cart-page__summary">
+        {%- if settings.cart_gift_note -%}
+          <div class="cart-note" style="margin-block-start: -10px">
+            <label for="CartNote">{{ 'cart.note_label' | t }}</label>
+            <textarea id="CartNote" data-cart-note placeholder="{{ 'cart.note_placeholder' | t }}">{{ cart.note }}</textarea>
+          </div>
+        {%- endif -%}
+        <div style="margin-block-start: 20px">
+          {%- for d in cart.cart_level_discount_applications -%}
+            <p class="cart-discounts"><span>{{ d.title }}</span><span>−{{ d.total_allocated_amount | money }}</span></p>
+          {%- endfor -%}
+          <div class="cart-totals"><span>{{ 'cart.subtotal' | t }}</span><span class="price__current" style="font-family: var(--font-latin-display)">{{ cart.total_price | money }}</span></div>
+          <p class="cart-foot-note">{{ 'cart.taxes_note' | t }}</p>
+        </div>
+        <form action="{{ routes.cart_url }}" method="post">
+          <button type="submit" name="checkout" class="btn btn--lg btn--block">{% render 'icon', name: 'lock' %} {{ 'cart.checkout' | t }}</button>
+        </form>
+        {%- if additional_checkout_buttons -%}<div style="margin-block-start: 10px">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+        <p class="cart-secure">{% render 'icon', name: 'cash' %} {{ 'products.secure_checkout' | t }}</p>
+        <ul class="trust-grid" style="margin-block-start: 18px">
+          <li>{% render 'icon', name: 'truck' %}{{ settings.trust_2 }}</li>
+          <li>{% render 'icon', name: 'return' %}{{ settings.trust_3 }}</li>
+        </ul>
+      </aside>
+    </div>
+  {%- else -%}
+    <div class="cart-empty" style="padding-block-end: var(--section-space)">
+      <img src="{{ 'lamma-mark-brown.png' | asset_url }}" alt="" width="70" height="170">
+      <p class="h3">{{ 'cart.empty' | t }}</p>
+      <p style="color: var(--c-text-soft)">{{ 'cart.empty_text' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn">{{ 'general.shop_now' | t }}</a>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{ "name": "Cart", "settings": [] }
+{% endschema %}

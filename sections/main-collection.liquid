@@ -1,0 +1,119 @@
+{%- paginate collection.products by section.settings.per_page -%}
+<section class="collection-hero{% if collection.image %} pattern-bg pattern-bg--brown{% endif %}">
+  <div class="container collection-hero__inner reveal">
+    <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    <h1 class="h1" style="font-size: clamp(38px, 5vw, 68px)">{{ collection.title }}</h1>
+    {%- if collection.description != blank -%}<div class="lead rte">{{ collection.description }}</div>{%- endif -%}
+  </div>
+</section>
+
+<div class="container" style="padding-block-end: var(--section-space)">
+  <div class="toolbar">
+    <p class="toolbar__count">{{ 'collections.products_count' | t: count: collection.products_count }}</p>
+    <div class="toolbar__actions">
+      {%- if collection.filters.size > 0 -%}
+        <button type="button" class="btn btn--sm btn--outline" data-open="filter-drawer" aria-controls="filter-drawer">{{ 'collections.filter' | t }}</button>
+      {%- endif -%}
+      <label class="select">
+        <span class="visually-hidden">{{ 'collections.sort' | t }}</span>
+        <select data-sort>
+          {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name }}</option>
+          {%- endfor -%}
+        </select>
+        {% render 'icon', name: 'chevron' %}
+      </label>
+    </div>
+  </div>
+
+  {%- liquid
+    assign active = false
+    for f in collection.filters
+      if f.active_values.size > 0 or f.min_value.value or f.max_value.value
+        assign active = true
+      endif
+    endfor
+  -%}
+  {%- if active -%}
+    <div class="active-filters">
+      {%- for f in collection.filters -%}
+        {%- for v in f.active_values -%}<a href="{{ v.url_to_remove }}">{{ v.label }} {% render 'icon', name: 'close' %}</a>{%- endfor -%}
+        {%- if f.min_value.value or f.max_value.value -%}<a href="{{ f.url_to_remove }}">{{ f.min_value.value | default: 0 | money }} – {{ f.max_value.value | default: f.range_max | money }} {% render 'icon', name: 'close' %}</a>{%- endif -%}
+      {%- endfor -%}
+      <a href="{{ collection.url }}?sort_by={{ collection.sort_by }}" style="background: transparent; color: var(--c-brown); text-decoration: underline">{{ 'collections.clear' | t }}</a>
+    </div>
+  {%- endif -%}
+
+  {%- if collection.products.size > 0 -%}
+    <div class="grid grid--{{ section.settings.columns }} reveal-stagger">
+      {%- for product in collection.products -%}
+        {% render 'product-card', product: product, index: forloop.index %}
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    <div class="empty-state">
+      <p class="h3">{{ 'collections.no_products' | t }}</p>
+      <a class="btn btn--outline" href="{{ collection.url }}">{{ 'collections.clear' | t }}</a>
+    </div>
+  {%- endif -%}
+
+  {%- if paginate.pages > 1 -%}
+    <nav class="pagination" aria-label="pagination">
+      {%- for part in paginate.parts -%}
+        {%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>
+        {%- elsif part.title == paginate.current_page -%}<span class="current" aria-current="page">{{ part.title }}</span>
+        {%- else -%}<span>{{ part.title }}</span>{%- endif -%}
+      {%- endfor -%}
+    </nav>
+  {%- endif -%}
+</div>
+
+{%- if collection.filters.size > 0 -%}
+<div class="drawer drawer--end" id="filter-drawer" data-drawer aria-hidden="true" role="dialog" aria-label="{{ 'collections.filter' | t }}" tabindex="-1">
+  <div class="drawer__head">
+    <p class="drawer__title">{{ 'collections.filter' | t }}</p>
+    <button class="icon-btn" type="button" data-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', name: 'close' %}</button>
+  </div>
+  <form class="drawer__body" action="{{ collection.url }}" method="get" id="FilterForm">
+    <input type="hidden" name="sort_by" value="{{ collection.sort_by }}">
+    {%- for f in collection.filters -%}
+      <details class="filter-group" open>
+        <summary>{{ f.label }} {% render 'icon', name: 'chevron' %}</summary>
+        {%- case f.type -%}
+          {%- when 'price_range' -%}
+            <div class="price-range">
+              <input type="number" name="{{ f.min_value.param_name }}" placeholder="{{ 'collections.from' | t }}" value="{{ f.min_value.value | money_without_currency | remove: ',' }}" min="0">
+              <input type="number" name="{{ f.max_value.param_name }}" placeholder="{{ 'collections.to' | t }}" value="{{ f.max_value.value | money_without_currency | remove: ',' }}" min="0">
+            </div>
+          {%- else -%}
+            <div class="filter-group__list">
+              {%- for v in f.values -%}
+                <label class="check">
+                  <input type="checkbox" name="{{ v.param_name }}" value="{{ v.value }}"{% if v.active %} checked{% endif %}{% if v.count == 0 and v.active == false %} disabled{% endif %}>
+                  {{ v.label }} <span class="count">({{ v.count }})</span>
+                </label>
+              {%- endfor -%}
+            </div>
+        {%- endcase -%}
+      </details>
+    {%- endfor -%}
+  </form>
+  <div class="drawer__foot" style="display: grid; grid-template-columns: 1fr 2fr; gap: 10px">
+    <a class="btn btn--outline" href="{{ collection.url }}">{{ 'collections.clear' | t }}</a>
+    <button type="submit" form="FilterForm" class="btn">{{ 'collections.apply' | t }}</button>
+  </div>
+</div>
+{%- endif -%}
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "تسوّق لَمّة" },
+    { "type": "range", "id": "per_page", "min": 8, "max": 48, "step": 4, "label": "Products per page", "default": 24 },
+    { "type": "select", "id": "columns", "label": "Desktop columns", "default": "4", "options": [{ "value": "3", "label": "3" }, { "value": "4", "label": "4" }] }
+  ]
+}
+{% endschema %}

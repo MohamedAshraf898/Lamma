@@ -1,0 +1,79 @@
+{%- assign img = section.settings.image -%}
+<section class="hero pattern-bg{% if img == blank %} hero--no-image{% endif %}">
+  {%- if img != blank -%}
+    <div class="hero__media">
+      {{ img | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '750, 1100, 1500, 1920, 2400', alt: img.alt }}
+    </div>
+  {%- endif -%}
+  <div class="container hero__inner">
+    <div class="hero__content reveal">
+      {%- if section.settings.rating_text != blank -%}
+        <p class="hero__rating">
+          <span class="pill">{{ section.settings.rating_pill }}</span>
+          <span class="stars" aria-hidden="true">{% for i in (1..5) %}{% render 'icon', name: 'star' %}{% endfor %}</span>
+          <span>{{ section.settings.rating_text }}</span>
+        </p>
+      {%- endif -%}
+      <h1 class="hero__title">{{ section.settings.title }}</h1>
+      {%- if section.settings.text != blank -%}<p class="hero__text">{{ section.settings.text }}</p>{%- endif -%}
+
+      <div class="hero__ctas">
+        {%- if section.settings.cta_label != blank -%}
+          <a href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}" class="btn btn--gold btn--lg">
+            {{ section.settings.cta_label }} {% render 'icon', name: 'arrow', class: 'icon--arrow' %}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.cta2_label != blank -%}
+          <a href="{{ section.settings.cta2_link }}" class="btn btn--outline-light btn--lg">{{ section.settings.cta2_label }}</a>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.countdown_date != blank -%}
+        <div class="hero__countdown" data-countdown-wrap>
+          <span class="hero__countdown-label">{% render 'icon', name: 'moon' %} {{ section.settings.countdown_label }}</span>
+          <div class="countdown" data-countdown="{{ section.settings.countdown_date }}">
+            <div class="countdown__unit"><span class="countdown__num" data-cd="s">00</span><span class="countdown__label">ثانية</span></div>
+            <div class="countdown__unit"><span class="countdown__num" data-cd="m">00</span><span class="countdown__label">دقيقة</span></div>
+            <div class="countdown__unit"><span class="countdown__num" data-cd="h">00</span><span class="countdown__label">ساعة</span></div>
+            <div class="countdown__unit"><span class="countdown__num" data-cd="d">00</span><span class="countdown__label">يوم</span></div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <ul class="hero__trust">
+        <li>{% render 'icon', name: 'cash' %}{{ settings.trust_1 }}</li>
+        <li>{% render 'icon', name: 'truck' %}{{ settings.trust_2 }}</li>
+        <li>{% render 'icon', name: 'return' %}{{ settings.trust_3 }}</li>
+      </ul>
+    </div>
+
+    {%- if section.settings.show_mark -%}
+      <div class="hero__mark" aria-hidden="true">
+        <img src="{{ 'lamma-mark-cream.png' | asset_url }}" alt="" width="300" height="740" loading="eager">
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "class": "section-hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background image", "info": "Lifestyle shot of the collection. Leave empty for the brand gradient." },
+    { "type": "text", "id": "rating_pill", "label": "Proof pill", "default": "جديد" },
+    { "type": "text", "id": "rating_text", "label": "Proof text", "default": "المجموعة الرمضانية ٢٠٢٧ · صنع في مصر" },
+    { "type": "html", "id": "title", "label": "Heading", "info": "Wrap a word in <em> to color it gold.", "default": "تصميم <em>يتفك</em>،<br>يتركب، ويتلم." },
+    { "type": "textarea", "id": "text", "label": "Subheading", "default": "قطع رمضانية من خشب معالج وتطعيمات معدنية، مصممة بإيد مهندسين معماريين — تزيّن بيتك في الموسم، وتتلم في درج بعده." },
+    { "type": "text", "id": "cta_label", "label": "Primary button", "default": "تسوّق المجموعة الرمضانية" },
+    { "type": "url", "id": "cta_link", "label": "Primary link" },
+    { "type": "text", "id": "cta2_label", "label": "Secondary button", "default": "إزاي بتتركب؟" },
+    { "type": "url", "id": "cta2_link", "label": "Secondary link", "default": "#assemble" },
+    { "type": "header", "content": "Countdown" },
+    { "type": "text", "id": "countdown_date", "label": "Countdown end (ISO date)", "info": "Example: 2027-02-08T00:00:00+02:00 — leave empty to hide.", "default": "2027-02-08T00:00:00+02:00" },
+    { "type": "text", "id": "countdown_label", "label": "Countdown label", "default": "فاضل على رمضان" },
+    { "type": "checkbox", "id": "show_mark", "label": "Show calligraphy mark", "default": true }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

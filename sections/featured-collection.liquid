@@ -1,0 +1,57 @@
+{%- assign coll = section.settings.collection -%}
+<section class="section{% if section.settings.background != 'none' %} section--{{ section.settings.background }}{% endif %}" id="shop">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-head__text">
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        <h2 class="h2">{{ section.settings.title }}</h2>
+        {%- if section.settings.text != blank -%}<p class="lead">{{ section.settings.text }}</p>{%- endif -%}
+      </div>
+      {%- if coll != blank -%}
+        <a class="link-arrow" href="{{ coll.url }}">{{ 'general.view_all' | t }} {% render 'icon', name: 'arrow' %}</a>
+      {%- endif -%}
+    </div>
+
+    <div class="grid grid--{{ section.settings.columns }} {% if section.settings.mobile_scroll %}scroller{% endif %} reveal-stagger">
+      {%- if coll != blank and coll.products_count > 0 -%}
+        {%- for product in coll.products limit: section.settings.limit -%}
+          {% render 'product-card', product: product, index: forloop.index %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- assign names = 'حامل المصحف,المبخرة,صينية التقديم,حامل فناجين القهوة,تقويم رمضان,طقم التمر والمكسرات,حامل المياه,الفانوس الخشبي' | split: ',' -%}
+        {%- for i in (1..section.settings.limit) -%}
+          {%- assign n = forloop.index0 | modulo: 8 -%}
+          {%- assign ph = forloop.index0 | modulo: 6 | plus: 1 -%}
+          {%- assign ph_name = 'product-' | append: ph -%}
+          {%- assign ph_price = ph | times: 15000 | plus: 45000 -%}
+          <article class="card">
+            <div class="card__media">{{ ph_name | placeholder_svg_tag: 'placeholder-svg' }}</div>
+            <div class="card__body">
+              <h3 class="card__title"><a href="#">{{ names[n] }}</a></h3>
+              <div class="price"><span class="price__current">{{ ph_price | money }}</span></div>
+            </div>
+          </article>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "المجموعة الرمضانية" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "قطع تستاهل مكانها في بيتك" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "كل قطعة اتصممت عشان تزيّن لمّتكم في رمضان، وتتفك وتتخزن بسهولة بعده." },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "limit", "min": 2, "max": 12, "step": 1, "label": "Products to show", "default": 8 },
+    { "type": "select", "id": "columns", "label": "Desktop columns", "default": "4", "options": [{ "value": "3", "label": "3" }, { "value": "4", "label": "4" }] },
+    { "type": "checkbox", "id": "mobile_scroll", "label": "Swipe row on mobile", "default": false },
+    { "type": "select", "id": "background", "label": "Background", "default": "none", "options": [
+      { "value": "none", "label": "Page" }, { "value": "white", "label": "White" }, { "value": "sand", "label": "Sand" }
+    ] }
+  ],
+  "presets": [{ "name": "Featured collection" }]
+}
+{% endschema %}

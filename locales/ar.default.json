@@ -1,0 +1,90 @@
+{
+  "general": {
+    "page": "صفحة {{ page }}",
+    "shop_now": "تسوّق الآن",
+    "back_home": "الرجوع للرئيسية",
+    "read_more": "اعرف أكتر",
+    "not_found_title": "الصفحة دي مش موجودة",
+    "not_found_text": "يمكن الرابط اتغير أو القطعة اتلمّت واتخزنت 🙂 جرّب تدور أو ارجع للمجموعة.",
+    "view_all": "عرض الكل"
+  },
+  "accessibility": {
+    "skip_to_content": "انتقل إلى المحتوى",
+    "close": "إغلاق",
+    "menu": "القائمة",
+    "search": "بحث",
+    "cart": "السلة",
+    "account": "حسابي",
+    "previous": "السابق",
+    "next": "التالي",
+    "increase": "زيادة الكمية",
+    "decrease": "تقليل الكمية"
+  },
+  "products": {
+    "add_to_cart": "أضف للسلة",
+    "sold_out": "نفدت الكمية",
+    "unavailable": "غير متاح",
+    "from": "يبدأ من {{ price }}",
+    "save": "وفّر {{ amount }}",
+    "sale_badge": "خصم",
+    "new_badge": "جديد",
+    "low_stock": "باقي {{ count }} قطع بس",
+    "in_stock": "متوفر وجاهز للشحن",
+    "delivery": "يوصلك بين {{ from }} و {{ to }}",
+    "quantity": "الكمية",
+    "quick_add": "إضافة سريعة",
+    "choose_options": "اختر المواصفات",
+    "reviews": "{{ count }} تقييم",
+    "related": "ممكن يعجبك كمان",
+    "ask_whatsapp": "عندك سؤال؟ كلمنا واتساب",
+    "secure_checkout": "دفع آمن · الدفع عند الاستلام متاح",
+    "gallery": "صور المنتج",
+    "vendor": "صنع في مصر"
+  },
+  "cart": {
+    "title": "سلة التسوق",
+    "empty": "سلتك فاضية لسه",
+    "empty_text": "ابدأ بالمجموعة الرمضانية — قطع بتتفك وتتركب وتتلم.",
+    "continue": "كمّل تسوق",
+    "checkout": "إتمام الطلب",
+    "subtotal": "الإجمالي",
+    "taxes_note": "الشحن يُحسب في الخطوة الجاية",
+    "remove": "حذف",
+    "added": "اتضافت للسلة ✓",
+    "error": "حصلت مشكلة، حاول تاني",
+    "free_shipping_remaining": "فاضلك {{ amount }} وتاخد الشحن مجاناً",
+    "free_shipping_unlocked": "مبروك! الشحن عليك مجاناً 🎉",
+    "upsell_title": "كمّل اللمّة",
+    "note_label": "رسالة إهداء (اختياري)",
+    "note_placeholder": "اكتب رسالة نطبعها على كارت الهدية",
+    "view_cart": "عرض السلة",
+    "add": "أضف"
+  },
+  "collections": {
+    "filter": "تصفية",
+    "sort": "ترتيب حسب",
+    "products_count": {
+      "one": "{{ count }} منتج",
+      "other": "{{ count }} منتج"
+    },
+    "no_products": "مفيش منتجات مطابقة للتصفية دي.",
+    "clear": "مسح الكل",
+    "apply": "عرض النتائج",
+    "from": "من",
+    "to": "إلى"
+  },
+  "search": {
+    "title": "بحث",
+    "placeholder": "دوّر على مبخرة، صينية، فانوس…",
+    "results_for": "نتائج البحث عن «{{ terms }}»",
+    "no_results": "مفيش نتائج لـ «{{ terms }}». جرّب كلمة تانية."
+  },
+  "newsletter": {
+    "email": "بريدك الإلكتروني",
+    "subscribe": "اشترك",
+    "success": "شكراً! هنبعتلك أول ما المجموعة تنزل."
+  },
+  "footer": {
+    "copyright": "© {{ year }} {{ shop }} · صنع بحب في مصر"
+  }
+}

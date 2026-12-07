@@ -1,0 +1,241 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count
+  assign now_s = 'now' | date: '%s' | plus: 0
+  assign d1 = settings.delivery_min_days | times: 86400 | plus: now_s | date: '%-d/%-m'
+  assign d2 = settings.delivery_max_days | times: 86400 | plus: now_s | date: '%-d/%-m'
+-%}
+
+<div class="container" data-product data-section-id="{{ section.id }}" data-url="{{ product.url }}">
+  <nav class="breadcrumbs" aria-label="breadcrumbs">
+    <a href="{{ routes.root_url }}">{{ shop.name }}</a><span aria-hidden="true">/</span>
+    {%- if collection -%}<a href="{{ collection.url }}">{{ collection.title }}</a><span aria-hidden="true">/</span>{%- endif -%}
+    <span aria-current="page">{{ product.title }}</span>
+  </nav>
+
+  <div class="product">
+    {%- comment -%} ---------- Gallery ---------- {%- endcomment -%}
+    <div class="gallery" aria-label="{{ 'products.gallery' | t }}">
+      <div class="gallery__main">
+        <div class="gallery__badges">
+          {%- if current.compare_at_price > current.price -%}<span class="badge badge--sale">{{ 'products.sale_badge' | t }}</span>{%- endif -%}
+          {%- if section.settings.badge != blank -%}<span class="badge badge--gold">{{ section.settings.badge }}</span>{%- endif -%}
+        </div>
+        <div class="gallery__track" data-gallery-track>
+          {%- for media in product.media -%}
+            <div class="gallery__slide" data-media-id="{{ media.id }}">
+              {%- case media.media_type -%}
+                {%- when 'image' -%}
+                  {%- if forloop.first -%}{%- assign l = 'eager' -%}{%- else -%}{%- assign l = 'lazy' -%}{%- endif -%}
+                  {{ media | image_url: width: 1600 | image_tag: loading: l, sizes: '(min-width: 990px) 55vw, 100vw', widths: '600, 900, 1200, 1600', alt: media.alt | default: product.title }}
+                {%- when 'video' -%}
+                  {{ media | video_tag: autoplay: true, loop: true, muted: true, controls: false, playsinline: true, image_size: '1200x' }}
+                {%- else -%}
+                  {{ media | media_tag }}
+              {%- endcase -%}
+            </div>
+          {%- else -%}
+            <div class="gallery__slide">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+          {%- endfor -%}
+        </div>
+        {%- if product.media.size > 1 -%}
+          <div class="gallery__dots">{% for m in product.media %}<button type="button" data-dot aria-label="{{ forloop.index }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}"></button>{% endfor %}</div>
+        {%- endif -%}
+      </div>
+      {%- if product.media.size > 1 -%}
+        <div class="gallery__thumbs">
+          {%- for media in product.media -%}
+            <button type="button" class="gallery__thumb" data-thumb aria-current="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ forloop.index }}">
+              {{ media.preview_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '' }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} ---------- Info ---------- {%- endcomment -%}
+    <div class="product__info">
+      <p class="product__vendor">{% render 'icon', name: 'egypt' %} {% if section.settings.vendor_line != blank %}{{ section.settings.vendor_line }}{% else %}{{ 'products.vendor' | t }}{% endif %}</p>
+      <h1 class="product__title">{{ product.title }}</h1>
+
+      {%- if rating -%}
+        <a href="#reviews" class="product__rating">
+          <span class="stars" aria-hidden="true">{% for i in (1..5) %}{% render 'icon', name: 'star' %}{% endfor %}</span>
+          <span>{{ rating.rating | round: 1 }} · {{ 'products.reviews' | t: count: rating_count }}</span>
+        </a>
+      {%- endif -%}
+
+      <div data-swap="price">{% render 'price', product: product, variant: current, size: 'lg', show_save: true %}</div>
+
+      {%- assign short = product.metafields.custom.subtitle | default: section.settings.short_text -%}
+      {%- if short != blank -%}<p class="product__short">{{ short }}</p>{%- endif -%}
+
+      {%- if section.settings.chips != blank -%}
+        <ul class="feature-chips">
+          {%- assign chips = section.settings.chips | split: ',' -%}
+          {%- for c in chips -%}<li>{% render 'icon', name: 'check' %}{{ c | strip }}</li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      <div class="product__divider"></div>
+
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          <fieldset class="option" data-option>
+            <legend>{{ option.name }}: <span data-option-value>{{ option.selected_value }}</span></legend>
+            <div class="option__values">
+              {%- for value in option.values -%}
+                {%- assign oid = section.id | append: '-' | append: forloop.parentloop.index | append: '-' | append: forloop.index -%}
+                <input type="radio" id="{{ oid }}" name="option-{{ forloop.parentloop.index }}" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %}>
+                <label for="{{ oid }}">{{ value }}</label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endfor -%}
+      {%- endunless -%}
+
+      <div data-swap="stock">
+        {%- if current.available -%}
+          {%- if current.inventory_management == 'shopify' and current.inventory_quantity > 0 and current.inventory_quantity <= settings.low_stock_threshold -%}
+            {%- assign w = current.inventory_quantity | times: 100 | divided_by: settings.low_stock_threshold -%}
+            <p class="stock stock--low"><span class="stock__dot"></span>{{ 'products.low_stock' | t: count: current.inventory_quantity }}<span class="stock__bar"><i style="width: {{ w }}%"></i></span></p>
+          {%- else -%}
+            <p class="stock"><span class="stock__dot"></span>{{ 'products.in_stock' | t }}</p>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+
+      {%- form 'product', product, data-product-form: '', novalidate: 'novalidate' -%}
+        <input type="hidden" name="id" value="{{ current.id }}">
+        <div class="buy">
+          <div class="qty" data-qty>
+            <button type="button" data-qty-minus aria-label="{{ 'accessibility.decrease' | t }}">{% render 'icon', name: 'minus' %}</button>
+            <input type="number" name="quantity" value="1" min="1" aria-label="{{ 'products.quantity' | t }}">
+            <button type="button" data-qty-plus aria-label="{{ 'accessibility.increase' | t }}">{% render 'icon', name: 'plus' %}</button>
+          </div>
+          <button type="submit" class="btn btn--lg" data-atc{% unless current.available %} disabled{% endunless %}>
+            {% render 'icon', name: 'cart' %}
+            <span data-atc-label>{%- if current.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}</span>
+          </button>
+          {%- if section.settings.show_dynamic_checkout -%}
+            <div class="buy__dynamic">{{ form | payment_button }}</div>
+          {%- endif -%}
+        </div>
+      {%- endform -%}
+
+      <div class="delivery-box">
+        <p class="delivery-box__row">{% render 'icon', name: 'truck' %}<span><b>{{ 'products.delivery' | t: from: d1, to: d2 }}</b></span></p>
+        <p class="delivery-box__row">{% render 'icon', name: 'cash' %}<span>{{ 'products.secure_checkout' | t }}</span></p>
+      </div>
+
+      <ul class="trust-grid">
+        <li>{% render 'icon', name: 'return' %}{{ settings.trust_3 }}</li>
+        <li>{% render 'icon', name: 'drop' %}{{ settings.trust_4 }}</li>
+        <li>{% render 'icon', name: 'assemble' %}{{ section.settings.trust_assembly }}</li>
+        <li>{% render 'icon', name: 'gift' %}{{ section.settings.trust_gift }}</li>
+      </ul>
+
+      {%- if settings.whatsapp_number != blank -%}
+        {%- capture wa_msg -%}{{ settings.whatsapp_message }} — {{ product.title }} {{ shop.url }}{{ product.url }}{%- endcapture -%}
+        <a class="wa-link" href="https://wa.me/{{ settings.whatsapp_number }}?text={{ wa_msg | url_encode }}" target="_blank" rel="noopener">{% render 'icon', name: 'whatsapp' %} {{ 'products.ask_whatsapp' | t }}</a>
+      {%- endif -%}
+
+      <div>
+        {%- if product.description != blank -%}
+          <details class="accordion accordion--compact" open>
+            <summary><span class="label">{% render 'icon', name: 'pencil' %}{{ section.settings.desc_title }}</span><span class="accordion__icon">{% render 'icon', name: 'plus' %}</span></summary>
+            <div class="accordion__body rte">{{ product.description }}</div>
+          </details>
+        {%- endif -%}
+        {%- for block in section.blocks -%}
+          {%- assign body = block.settings.content -%}
+          {%- if block.settings.metafield_key != blank -%}
+            {%- assign mf_parts = block.settings.metafield_key | split: '.' -%}
+            {%- assign mf = product.metafields[mf_parts[0]][mf_parts[1]] -%}
+            {%- if mf != blank -%}{%- assign body = mf | metafield_tag -%}{%- endif -%}
+          {%- endif -%}
+          {%- if body != blank -%}
+            <details class="accordion accordion--compact" {{ block.shopify_attributes }}>
+              <summary><span class="label">{% render 'icon', name: block.settings.icon %}{{ block.settings.title }}</span><span class="accordion__icon">{% render 'icon', name: 'plus' %}</span></summary>
+              <div class="accordion__body rte">{{ body }}</div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" data-variants>{{ product.variants | json }}</script>
+</div>
+
+{%- comment -%} ---------- Sticky add to cart ---------- {%- endcomment -%}
+<div class="sticky-atc" data-sticky-atc>
+  <div class="container sticky-atc__inner">
+    <div class="sticky-atc__media">{%- if product.featured_media -%}{{ product.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{%- endif -%}</div>
+    <div class="sticky-atc__info">
+      <p class="sticky-atc__title">{{ product.title }}</p>
+      <div data-sticky-price>{% render 'price', product: product, variant: current %}</div>
+    </div>
+    <form action="{{ routes.cart_add_url }}" method="post" data-product-form>
+      <input type="hidden" name="id" value="{{ current.id }}" data-sticky-variant>
+      <button type="submit" class="btn" data-sticky-atc-btn{% unless current.available %} disabled{% endunless %}>
+        <span data-atc-label>{%- if current.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}</span>
+      </button>
+    </form>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "url": {{ request.origin | append: product.url | json }},
+  {%- if product.featured_media -%}"image": [{{ product.featured_media | image_url: width: 1200 | prepend: 'https:' | json }}],{%- endif -%}
+  "description": {{ product.description | strip_html | truncate: 500 | json }},
+  "brand": { "@type": "Brand", "name": {{ shop.name | json }} },
+  "offers": [
+    {%- for variant in product.variants -%}
+    {
+      "@type": "Offer",
+      {%- if variant.sku != blank -%}"sku": {{ variant.sku | json }},{%- endif -%}
+      "availability": "http://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+      "price": {{ variant.price | divided_by: 100.00 | json }},
+      "priceCurrency": {{ cart.currency.iso_code | json }},
+      "url": {{ request.origin | append: variant.url | json }}
+    }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "text", "id": "vendor_line", "label": "Line above title", "default": "صنع في مصر · تصميم لَمّة" },
+    { "type": "text", "id": "badge", "label": "Gallery badge", "default": "المجموعة الرمضانية" },
+    { "type": "textarea", "id": "short_text", "label": "Default short description", "info": "Overridden by product metafield custom.subtitle." },
+    { "type": "text", "id": "chips", "label": "Feature chips (comma separated)", "default": "يتفك ويتركب بالإيد, خشب معالج, تطعيم معدني" },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show Buy-it-now button", "default": true },
+    { "type": "text", "id": "trust_assembly", "label": "Trust: assembly", "default": "تركيب في دقايق بدون عُدّة" },
+    { "type": "text", "id": "trust_gift", "label": "Trust: gift", "default": "تغليف هدايا مجاني" },
+    { "type": "text", "id": "desc_title", "label": "Description tab title", "default": "عن القطعة" }
+  ],
+  "blocks": [
+    {
+      "type": "tab", "name": "Info tab",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "الخامة والأبعاد" },
+        { "type": "select", "id": "icon", "label": "Icon", "default": "ruler", "options": [
+          { "value": "ruler", "label": "Ruler" }, { "value": "layers", "label": "Layers" }, { "value": "assemble", "label": "Assemble" },
+          { "value": "truck", "label": "Truck" }, { "value": "return", "label": "Return" }, { "value": "drop", "label": "Care" }, { "value": "gift", "label": "Gift" }
+        ] },
+        { "type": "richtext", "id": "content", "label": "Content" },
+        { "type": "text", "id": "metafield_key", "label": "Or product metafield (namespace.key)", "info": "e.g. custom.materials — used when the product has it." }
+      ]
+    }
+  ]
+}
+{% endschema %}

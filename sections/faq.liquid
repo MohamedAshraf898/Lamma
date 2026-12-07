@@ -1,0 +1,55 @@
+<section class="section">
+  <div class="container faq">
+    <div class="faq__aside reveal">
+      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 class="h2">{{ section.settings.title }}</h2>
+      {%- if section.settings.text != blank -%}<p class="lead">{{ section.settings.text }}</p>{%- endif -%}
+      {%- if settings.whatsapp_number != blank -%}
+        <a class="btn btn--outline" href="https://wa.me/{{ settings.whatsapp_number }}?text={{ settings.whatsapp_message | url_encode }}" target="_blank" rel="noopener">{% render 'icon', name: 'whatsapp' %} {{ 'products.ask_whatsapp' | t }}</a>
+      {%- endif -%}
+    </div>
+    <div class="reveal">
+      {%- for block in section.blocks -%}
+        <details class="accordion" {{ block.shopify_attributes }}{% if forloop.first %} open{% endif %}>
+          <summary>{{ block.settings.question }}<span class="accordion__icon">{% render 'icon', name: 'plus' %}</span></summary>
+          <div class="accordion__body rte">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{%- if section.blocks.size > 0 -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for block in section.blocks -%}
+    { "@type": "Question", "name": {{ block.settings.question | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} } }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "أسئلة شائعة" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "قبل ما تطلب" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "جمعنالك أكتر الأسئلة اللي بتوصلنا. لو سؤالك مش هنا، كلمنا على طول." }
+  ],
+  "blocks": [
+    {
+      "type": "item", "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "هل التركيب محتاج عُدّة؟" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>لا. كل القطع بتتركب بالإيد في دقايق، ومعاها كارت تركيب مصوّر.</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "FAQ", "blocks": [{ "type": "item" }] }]
+}
+{% endschema %}

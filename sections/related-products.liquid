@@ -1,0 +1,37 @@
+<section class="section section--white" data-recommendations data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}&intent={{ section.settings.intent }}">
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <div class="container">
+      <div class="section-head"><div class="section-head__text"><p class="eyebrow">{{ section.settings.eyebrow }}</p><h2 class="h2">{% if section.settings.title != blank %}{{ section.settings.title }}{% else %}{{ 'products.related' | t }}{% endif %}</h2></div></div>
+      <div class="grid grid--4 scroller">
+        {%- for p in recommendations.products -%}{% render 'product-card', product: p %}{%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+<script>
+  (() => {
+    const el = document.currentScript.previousElementSibling;
+    if (!el || el.children.length) return;
+    fetch(el.dataset.url).then(r => r.text()).then(html => {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const fresh = doc.querySelector('[data-recommendations]');
+      if (fresh && fresh.innerHTML.trim()) el.innerHTML = fresh.innerHTML; else el.remove();
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Related products",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "كمّل اللمّة" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "قطع بتكمّل بعض" },
+    { "type": "select", "id": "intent", "label": "Type", "default": "complementary", "options": [
+      { "value": "related", "label": "Related" }, { "value": "complementary", "label": "Complementary (set via Search & Discovery app)" }
+    ] },
+    { "type": "range", "id": "limit", "min": 2, "max": 8, "step": 1, "label": "Products", "default": 4 }
+  ],
+  "presets": [{ "name": "Related products" }]
+}
+{% endschema %}

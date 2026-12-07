@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LAMMA | لَمّة — حيث يلتقي الذوق بالحرفة</title>
+  <meta name="description" content="لَمّة — منتجات منزلية وديكور مصري، تصميم يتفك ويتركب ويتلم.">
+  <meta name="theme-color" content="#2A1A10">
+  <link rel="icon" type="image/png" href="lamma-mark-brown.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Zain:wght@300;400;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <style>
+    .card__media svg, .gallery__slide svg, .gallery__thumb svg, .line__media svg, .sticky-atc__media svg, .split__media svg, .gift__media svg, .tile svg { width: 100%; height: 100%; display: block; }
+    .card__media svg { position: absolute; inset: 0; transition: transform 1.2s var(--ease); }
+    .card:hover .card__media svg { transform: scale(1.04); }
+    .tile svg { position: absolute; inset: 0; z-index: -2; object-fit: cover; transition: transform 1.2s var(--ease); }
+    .tile:hover svg { transform: scale(1.06); }
+    .split__media svg, .gift__media svg { height: 100%; }
+    .header__logo--center { justify-self: center; }
+    .header__logo--start { display: none; }
+    @media (min-width: 990px) { .header__logo--center, .header__search-mobile { display: none !important; } .header__logo--start { display: flex; } }
+    .demo-bar { position: fixed; z-index: 60; inset-block-end: 20px; inset-inline-start: 20px; display: flex; gap: 4px; padding: 5px; border-radius: 99px; background: var(--c-espresso); box-shadow: var(--shadow-lg); }
+    .demo-bar a { padding: 6px 16px; border-radius: 99px; color: var(--c-sand); font-family: var(--font-display); font-weight: 700; font-size: 15px; }
+    .demo-bar a[aria-current] { background: var(--c-gold); color: var(--c-espresso); }
+    body.has-sticky-atc .demo-bar { inset-block-end: 96px; }
+    .wa-float { inset-block-end: 20px; }
+  </style>
+</head>
+<body class="template-index">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 7Z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5h11v9H3zM14 9.5h3.5l3 3v3H14z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></symbol>
+<symbol id="i-cash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9v.01M17.5 15v.01"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.3 3 7.7 7 9.5 4-1.8 7-5.2 7-9.5V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-return" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h11a5 5 0 0 1 0 10H8"/><path d="M8 5 4 9l4 4"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5s6 6.4 6 10.5a6 6 0 0 1-12 0c0-4.1 6-10.5 6-10.5Z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20M12 8.5S10.5 4 8 4.5 7 8.5 12 8.5ZM12 8.5S13.5 4 16 4.5s1 4-4 4Z"/></symbol>
+<symbol id="i-unfold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h7v8H4zM13 8h7v8h-7z"/><path d="M11 12h2" stroke-dasharray="1 1.4"/><path d="M7.5 5 4 8M16.5 5 20 8"/></symbol>
+<symbol id="i-assemble" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6H4zM14 4h6v6h-6z"/><path d="M10 14l4-4"/><path d="M12 20h8v-6"/></symbol>
+<symbol id="i-fold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16"/><path d="M6 18V9l6-5 6 5v9"/><path d="M9.5 18v-5h5v5"/></symbol>
+<symbol id="i-ruler" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16.5 13.5-13.5 4.5 4.5L7.5 21z"/><path d="m7 12.5 2 2M10 9.5l2 2M13 6.5l2 2"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="i-gem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l3 5-9 11L3 9l3-5Z"/><path d="M3 9h18M9 4l3 16 3-16"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.8L12 3.5Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z"/><path d="M17 4v3M15.5 5.5h3"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-verified" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></symbol>
+<symbol id="i-egypt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 20 10 8l5 12"/><path d="M12.5 14 15 9l4 11"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></symbol>
+<symbol id="i-tiktok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3.5v11.2a3.8 3.8 0 1 1-3.8-3.8"/><path d="M14 3.5c.4 2.6 2.2 4.4 5 4.6"/></symbol>
+<symbol id="i-facebook" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4a20 20 0 0 0-2.4-.1c-2.4 0-4 1.4-4 4.1v2.1H8.5v3h2.7V21"/></symbol>
+<symbol id="i-whatsapp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z" fill="none"/><path d="M8.6 7.9c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3 0 .2 0 .9-.3 1.6-.3.7-1.6 1.4-2.2 1.4-.6.1-1.2.3-4-.8-3.3-1.3-5.4-4.7-5.6-4.9-.2-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7Z" fill="currentColor" stroke="none"/></symbol>
+</svg>
+
+<!-- Announcement -->
+<div class="announcement">
+  <div class="container announcement__inner">
+    <p class="announcement__item is-active"><svg class="icon"><use href="#i-cash"/></svg><span>الدفع عند الاستلام متاح في كل المحافظات</span></p>
+    <p class="announcement__item"><svg class="icon"><use href="#i-truck"/></svg><span>شحن مجاني للطلبات فوق ١٥٠٠ ج.م</span></p>
+    <p class="announcement__item"><svg class="icon"><use href="#i-moon"/></svg><a href="#shop">المجموعة الرمضانية نزلت — كميات محدودة</a></p>
+  </div>
+</div>
+
+<!-- Header -->
+<div class="header-wrap" style="--logo-h: 54px">
+  <header class="header" data-header>
+    <div class="container header__inner">
+      <div class="header__start">
+        <button class="icon-btn header__menu-toggle" data-open="menu-drawer" aria-label="القائمة"><svg class="icon"><use href="#i-menu"/></svg></button>
+        <a href="#home" class="header__logo header__logo--start" aria-label="LAMMA"><img src="lamma-mark-brown.png" alt="LAMMA" height="54" width="22"><span class="header__wordmark">LAMMA</span></a>
+        <button class="icon-btn header__search-mobile" data-toggle-search aria-label="بحث"><svg class="icon"><use href="#i-search"/></svg></button>
+      </div>
+      <a href="#home" class="header__logo header__logo--center" aria-label="LAMMA"><img src="lamma-mark-brown.png" alt="LAMMA" height="54" width="22"><span class="header__wordmark">LAMMA</span></a>
+      <nav class="header__nav" aria-label="القائمة">
+        <ul>
+          <li><a href="#shop">المجموعة الرمضانية<span class="nav-badge">جديد</span></a></li>
+          <li><a href="#tiles">تسوّق حسب الاستخدام</a></li>
+          <li><a href="#gift">هدايا</a></li>
+          <li><a href="#assemble">إزاي بتتركب</a></li>
+          <li><a href="#story">قصتنا</a></li>
+        </ul>
+      </nav>
+      <div class="header__end">
+        <button class="icon-btn hide-mobile" data-toggle-search aria-label="بحث"><svg class="icon"><use href="#i-search"/></svg></button>
+        <a class="icon-btn hide-mobile" href="#home" aria-label="حسابي"><svg class="icon"><use href="#i-user"/></svg></a>
+        <a class="icon-btn" href="#" data-open="cart-drawer" aria-label="السلة"><svg class="icon"><use href="#i-cart"/></svg><span class="cart-count" data-cart-count hidden>0</span></a>
+      </div>
+    </div>
+    <div class="search-drop" data-search-drop hidden>
+      <form class="container" onsubmit="return false"><input type="search" placeholder="دوّر على مبخرة، صينية، فانوس…" aria-label="بحث"><button class="btn" type="submit"><svg class="icon"><use href="#i-search"/></svg></button></form>
+    </div>
+  </header>
+</div>
+
+<main id="MainContent" class="main">
+
+<!-- ================= HOME ================= -->
+<div data-view="home">
+
+  <section class="hero pattern-bg hero--no-image">
+    <div class="container hero__inner">
+      <div class="hero__content reveal">
+        <p class="hero__rating"><span class="pill">جديد</span><span class="stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span><span>المجموعة الرمضانية · صنع في مصر</span></p>
+        <h1 class="hero__title">تصميم <em>يتفك</em>،<br>يتركب، ويتلم.</h1>
+        <p class="hero__text">قطع رمضانية من خشب معالج وتطعيمات معدنية، مصممة بإيد مهندسين معماريين — تزيّن بيتك في الموسم، وتتلم في درج بعده.</p>
+        <div class="hero__ctas">
+          <a href="#shop" class="btn btn--gold btn--lg">تسوّق المجموعة الرمضانية <svg class="icon icon--arrow"><use href="#i-arrow"/></svg></a>
+          <a href="#assemble" class="btn btn--outline-light btn--lg">إزاي بتتركب؟</a>
+        </div>
+        <div class="hero__countdown">
+          <span class="hero__countdown-label">فاضل على رمضان</span>
+          <div class="countdown">
+            <div class="countdown__unit"><span class="countdown__num" data-cd="s">00</span><span class="countdown__label">ثانية</span></div>
+            <div class="countdown__unit"><span class="countdown__num" data-cd="m">00</span><span class="countdown__label">دقيقة</span></div>
+            <div class="countdown__unit"><span class="countdown__num" data-cd="h">00</span><span class="countdown__label">ساعة</span></div>
+            <div class="countdown__unit"><span class="countdown__num" data-cd="d">00</span><span class="countdown__label">يوم</span></div>
+          </div>
+        </div>
+        <ul class="hero__trust">
+          <li><svg class="icon"><use href="#i-cash"/></svg>الدفع عند الاستلام</li>
+          <li><svg class="icon"><use href="#i-truck"/></svg>توصيل لكل المحافظات خلال ٢–٥ أيام</li>
+          <li><svg class="icon"><use href="#i-return"/></svg>استبدال واسترجاع خلال ١٤ يوم</li>
+        </ul>
+      </div>
+      <div class="hero__mark" aria-hidden="true"><img src="lamma-mark-cream.png" alt="" width="300" height="739"></div>
+    </div>
+  </section>
+
+  <section class="usp">
+    <div class="container">
+      <ul class="usp__list">
+        <li class="usp__item"><span class="usp__icon"><svg class="icon"><use href="#i-cash"/></svg></span><span><span class="usp__title">الدفع عند الاستلام</span><br><span class="usp__text">ادفع لما الطلب يوصلك</span></span></li>
+        <li class="usp__item"><span class="usp__icon"><svg class="icon"><use href="#i-truck"/></svg></span><span><span class="usp__title">توصيل لكل مصر</span><br><span class="usp__text">خلال ٢–٥ أيام عمل</span></span></li>
+        <li class="usp__item"><span class="usp__icon"><svg class="icon"><use href="#i-drop"/></svg></span><span><span class="usp__title">خشب معالج</span><br><span class="usp__text">عزل + قشرة ضد الرطوبة</span></span></li>
+        <li class="usp__item"><span class="usp__icon"><svg class="icon"><use href="#i-return"/></svg></span><span><span class="usp__title">استرجاع سهل</span><br><span class="usp__text">خلال ١٤ يوم من الاستلام</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="shop">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-head__text">
+          <p class="eyebrow">المجموعة الرمضانية</p>
+          <h2 class="h2">قطع تستاهل مكانها في بيتك</h2>
+          <p class="lead">كل قطعة اتصممت عشان تزيّن لمّتكم في رمضان، وتتفك وتتخزن بسهولة بعده.</p>
+        </div>
+        <a class="link-arrow" href="#shop">عرض الكل <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="grid grid--4 reveal-stagger" data-grid="8"></div>
+    </div>
+  </section>
+
+  <section class="section section--dark pattern-bg" id="assemble">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <p class="eyebrow">فلسفة لَمّة</p>
+        <h2 class="h2">يتفك. يتركب. يتلم.</h2>
+        <p class="lead">اسمنا جاي من «اللمّ» — منتجات بتتجمع وقت اللمّة، وبتتلم وتتخزن بعدها في أقل مساحة. زي البقجة المصرية، بس بروح معاصرة.</p>
+      </div>
+      <div class="assemble__grid reveal-stagger">
+        <div class="step"><span class="step__num">01</span><span class="step__icon"><svg class="icon"><use href="#i-unfold"/></svg></span><h3 class="step__title">يتفك</h3><p class="step__text">القطعة بتوصلك مفكوكة في علبة صغيرة ومحمية — سهل تشيلها وتنقلها لأي مكان.</p></div>
+        <div class="step"><span class="step__num">02</span><span class="step__icon"><svg class="icon"><use href="#i-assemble"/></svg></span><h3 class="step__title">يتركب</h3><p class="step__text">بتتركب بالإيد في دقايق من غير مسامير ولا عُدّة، بتعشيقات هندسية مدروسة.</p></div>
+        <div class="step"><span class="step__num">03</span><span class="step__icon"><svg class="icon"><use href="#i-fold"/></svg></span><h3 class="step__title">يتلم</h3><p class="step__text">بعد الموسم بتتلم وتتخزن في أقل مساحة، وترجع زي ما هي السنة الجاية.</p></div>
+      </div>
+      <div class="assemble__foot reveal">
+        <p>كل قطعة معاها كارت تركيب مصوّر — من غير عُدّة.</p>
+        <a href="#shop" class="btn btn--gold">شوف القطع <svg class="icon icon--arrow"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tiles">
+    <div class="container">
+      <div class="section-head reveal"><div class="section-head__text"><p class="eyebrow">تسوّق حسب الاستخدام</p><h2 class="h2">لكل ركن في اللمّة قطعة</h2></div></div>
+      <div class="tiles tiles--feature reveal-stagger">
+        <a class="tile" href="#shop" data-tile-art="3"><span class="tile__body"><span><span class="tile__title">الضيافة والتقديم</span><br><span class="tile__count">صواني · حوامل فناجين · طقم التمر</span></span><span class="tile__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></span></a>
+        <a class="tile" href="#shop" data-tile-art="0"><span class="tile__body"><span><span class="tile__title">الفوانيس</span><br><span class="tile__count">إضاءة رمضان</span></span><span class="tile__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></span></a>
+        <a class="tile" href="#shop" data-tile-art="2"><span class="tile__body"><span><span class="tile__title">المباخر</span><br><span class="tile__count">ريحة البيت</span></span><span class="tile__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></span></a>
+        <a class="tile" href="#shop" data-tile-art="1"><span class="tile__body"><span><span class="tile__title">حامل المصحف</span><br><span class="tile__count">ركن العبادة</span></span><span class="tile__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></span></a>
+        <a class="tile" href="#shop" data-tile-art="5"><span class="tile__body"><span><span class="tile__title">تقويم رمضان</span><br><span class="tile__count">عدّ الأيام مع العيلة</span></span><span class="tile__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container split">
+      <div class="split__media reveal" data-tile-art="0" style="background:#e3cfaf">
+        <div class="split__stamp"><img src="lamma-mark-brown.png" alt="" width="34" height="84"><div><b>صنع في مصر</b><span>تصميم وتصنيع محلي ١٠٠٪</span></div></div>
+      </div>
+      <div class="split__content reveal">
+        <p class="eyebrow">الخامة والصنعة</p>
+        <h2 class="h2">جمال يعيش معاك، مش موسم وخلاص</h2>
+        <div class="lead rte"><p>اخترنا الخامة اللي تدّينا حرية التصميم ودقة التفاصيل، وعالجناها عشان تستحمل التخزين والرطوبة.</p></div>
+        <div class="split__points">
+          <div class="split__point"><span class="split__point-icon"><svg class="icon"><use href="#i-drop"/></svg></span><div><h3>خشب MDF معالج</h3><p>عزل ومعالجة وقشرة خارجية بتحمي السطح من الرطوبة وتخلّي التشطيب يعيش سنين.</p></div></div>
+          <div class="split__point"><span class="split__point-icon"><svg class="icon"><use href="#i-gem"/></svg></span><div><h3>تطعيمات معدنية</h3><p>تفاصيل معدنية مختارة مقاومة للصدأ، بتدّي القطعة لمعة من غير ما تأثر على وظيفتها.</p></div></div>
+          <div class="split__point"><span class="split__point-icon"><svg class="icon"><use href="#i-layers"/></svg></span><div><h3>حتى ٤ مراحل تصنيع</h3><p>من دراسة المقاسات لاختبار الثبات والفك والتخزين — قبل ما أي قطعة توصلك.</p></div></div>
+        </div>
+        <a href="#shop" class="btn">اكتشف المجموعة <svg class="icon icon--arrow"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="story">
+    <div class="container split split--reverse">
+      <div class="split__media reveal" data-tile-art="1" style="background:#e3cfaf"></div>
+      <div class="split__content reveal">
+        <p class="eyebrow">من الفكرة إلى المنتج</p>
+        <h2 class="h2">مصممة بإيد مهندسين، مش منسوخة من السوق</h2>
+        <div class="lead rte"><p>بدأت لَمّة من مهندسين معماريين بيسألوا: لو إنتاج التصميمات بقى متاح للكل، إيه القيمة الحقيقية اللي بنقدمها؟</p><p>الإجابة كانت إننا نحوّل التصميم نفسه لمنتج حقيقي — ندرس خامته وثباته وطريقة تجميعه، لحد ما يوصل بيتك جاهز يتعاش.</p></div>
+        <blockquote class="quote">التكنولوجيا بتساعد نتخيّل التصميم، والخبرة الهندسية بتحوّله لمنتج.</blockquote>
+        <div class="stats"><div class="stat"><b>٤</b><span>مراحل تصنيع</span></div><div class="stat"><b>٠</b><span>عُدّة للتركيب</span></div><div class="stat"><b>١٠٠٪</b><span>صنع في مصر</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="gift">
+    <div class="container">
+      <div class="gift pattern-bg reveal">
+        <div>
+          <p class="eyebrow">هدية رمضان</p>
+          <h2 class="h2">أحلى هدية للّمّة</h2>
+          <p class="lead">ابعت قطعة لَمّة لحد بتحبه — بنغلّفها ونكتب رسالتك على كارت باسمك.</p>
+          <ul class="gift__list">
+            <li><svg class="icon"><use href="#i-check"/></svg>تغليف هدايا فاخر بدون تكلفة إضافية</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>كارت إهداء برسالتك</li>
+            <li><svg class="icon"><use href="#i-check"/></svg>من غير فاتورة جوه الطرد</li>
+          </ul>
+          <a href="#shop" class="btn btn--gold btn--lg"><svg class="icon"><use href="#i-gift"/></svg> اختار الهدية</a>
+        </div>
+        <div class="gift__media" data-tile-art="6"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <p class="eyebrow">قالوا عن لَمّة</p>
+        <h2 class="h2">بيوت اتلمّت على قطعنا</h2>
+        <div class="reviews-summary"><b>4.9</b><span class="stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span><span style="font-size:14px;color:var(--c-text-soft)">متوسط التقييم</span></div>
+      </div>
+      <div class="reviews reveal-stagger">
+        <figure class="review"><span class="stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span><blockquote class="review__text" style="margin:0">التشطيب أحسن من الصور بكتير، والفانوس اتركب في دقيقتين. بعد العيد اتلم في علبته الصغيرة.</blockquote><figcaption class="review__author"><span class="review__avatar">م</span><span><span class="review__name">منى</span><span class="review__meta"><svg class="icon"><use href="#i-verified"/></svg> مشتري موثّق · القاهرة</span></span></figcaption></figure>
+        <figure class="review"><span class="stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span><blockquote class="review__text" style="margin:0">جبت صينية التقديم وحامل الفناجين هدية لماما، التغليف كان شيك جداً والكارت فرّحها.</blockquote><figcaption class="review__author"><span class="review__avatar">أ</span><span><span class="review__name">أحمد</span><span class="review__meta"><svg class="icon"><use href="#i-verified"/></svg> مشتري موثّق · الإسكندرية</span></span></figcaption></figure>
+        <figure class="review"><span class="stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span><blockquote class="review__text" style="margin:0">أخيراً قطع ديكور رمضان مش شبه اللي في كل حتة. والدفع عند الاستلام ريّحني.</blockquote><figcaption class="review__author"><span class="review__avatar">س</span><span><span class="review__name">سارة</span><span class="review__meta"><svg class="icon"><use href="#i-verified"/></svg> مشتري موثّق · المنصورة</span></span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container faq">
+      <div class="faq__aside reveal">
+        <p class="eyebrow">أسئلة شائعة</p>
+        <h2 class="h2">قبل ما تطلب</h2>
+        <p class="lead">جمعنالك أكتر الأسئلة اللي بتوصلنا. لو سؤالك مش هنا، كلمنا على طول.</p>
+        <a class="btn btn--outline" href="#"><svg class="icon"><use href="#i-whatsapp"/></svg> عندك سؤال؟ كلمنا واتساب</a>
+      </div>
+      <div class="reveal">
+        <details class="accordion" open><summary>هل التركيب محتاج عُدّة أو خبرة؟<span class="accordion__icon"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="accordion__body">لا. كل القطع بتتركب بالإيد في دقايق بتعشيقات مدروسة، ومعاها كارت تركيب مصوّر خطوة بخطوة.</div></details>
+        <details class="accordion"><summary>الخشب بيستحمل الرطوبة والتخزين؟<span class="accordion__icon"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="accordion__body">بنستخدم خشب MDF معالج بعزل وقشرة خارجية عشان يقاوم الرطوبة والتخزين الطويل أحسن من الـ MDF العادي. ننصح بتخزينه في مكان جاف وبعيد عن المية المباشرة.</div></details>
+        <details class="accordion"><summary>الدفع والتوصيل إزاي؟<span class="accordion__icon"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="accordion__body">الدفع عند الاستلام متاح في كل المحافظات، أو أونلاين بالكارت. التوصيل بياخد من ٢ لـ ٥ أيام عمل.</div></details>
+        <details class="accordion"><summary>لو القطعة وصلت فيها مشكلة؟<span class="accordion__icon"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="accordion__body">تقدر تستبدل أو ترجّع خلال ١٤ يوم من الاستلام. كلمنا واتساب وهنحلّها بسرعة.</div></details>
+        <details class="accordion"><summary>ينفع أطلب تصميم مخصص أو اسم محفور؟<span class="accordion__icon"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="accordion__body">بعض القطع بتقبل التخصيص. ابعتلنا على واتساب بالفكرة وهنرد عليك بالإمكانية والسعر.</div></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark pattern-bg">
+    <div class="container newsletter reveal">
+      <img class="newsletter__mark" src="lamma-mark-gold.png" alt="" width="54" height="133">
+      <h2 class="h2">كن أول من يعرف</h2>
+      <p class="lead" style="margin-inline:auto">اشترك وخد خصم ١٠٪ على أول طلب، وأول ما تنزل مجموعة جديدة هتوصلك قبل أي حد.</p>
+      <form onsubmit="this.innerHTML='<p class=form-success>شكراً! هنبعتلك أول ما المجموعة تنزل.</p>';return false">
+        <div class="newsletter__form"><input type="email" required placeholder="بريدك الإلكتروني" aria-label="بريدك الإلكتروني"><button type="submit" class="btn btn--gold">اشترك</button></div>
+        <p class="newsletter__note">مش هنزعجك — رسالة واحدة مع كل مجموعة جديدة.</p>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PRODUCT ================= -->
+<div data-view="product" hidden>
+  <div class="container">
+    <nav class="breadcrumbs"><a href="#home">لَمّة</a><span>/</span><a href="#shop">المجموعة الرمضانية</a><span>/</span><span data-p-title></span></nav>
+    <div class="product">
+      <div class="gallery">
+        <div class="gallery__main">
+          <div class="gallery__badges" data-p-badge></div>
+          <div class="gallery__track" data-gallery-track></div>
+          <div class="gallery__dots" data-dots></div>
+        </div>
+        <div class="gallery__thumbs" data-thumbs></div>
+      </div>
+      <div class="product__info">
+        <p class="product__vendor"><svg class="icon"><use href="#i-egypt"/></svg> صنع في مصر · تصميم لَمّة</p>
+        <h1 class="product__title" data-p-title></h1>
+        <a href="#reviews" class="product__rating"><span class="stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span><span>4.9 · 48 تقييم</span></a>
+        <div data-p-price></div>
+        <p class="product__short" data-p-short></p>
+        <ul class="feature-chips">
+          <li><svg class="icon"><use href="#i-check"/></svg>يتفك ويتركب بالإيد</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>خشب معالج</li>
+          <li><svg class="icon"><use href="#i-check"/></svg>تطعيم معدني</li>
+        </ul>
+        <div class="product__divider"></div>
+        <fieldset class="option">
+          <legend>اللون: <span data-option-value>خشب طبيعي</span></legend>
+          <div class="option__values">
+            <input type="radio" id="o1" name="o" value="خشب طبيعي" checked><label for="o1">خشب طبيعي</label>
+            <input type="radio" id="o2" name="o" value="جوز غامق"><label for="o2">جوز غامق</label>
+            <input type="radio" id="o3" name="o" value="أبيض عاجي" class="is-unavailable"><label for="o3">أبيض عاجي</label>
+          </div>
+        </fieldset>
+        <fieldset class="option">
+          <legend>المقاس: <span data-option-value>وسط</span></legend>
+          <div class="option__values">
+            <input type="radio" id="s1" name="s" value="صغير"><label for="s1">صغير</label>
+            <input type="radio" id="s2" name="s" value="وسط" checked><label for="s2">وسط</label>
+            <input type="radio" id="s3" name="s" value="كبير"><label for="s3">كبير</label>
+          </div>
+        </fieldset>
+        <div data-p-stock></div>
+        <div class="buy">
+          <div class="qty" data-qty><button type="button" data-qty-minus aria-label="تقليل"><svg class="icon"><use href="#i-minus"/></svg></button><input type="number" value="1" min="1" data-main-qty aria-label="الكمية"><button type="button" data-qty-plus aria-label="زيادة"><svg class="icon"><use href="#i-plus"/></svg></button></div>
+          <button class="btn btn--lg" data-atc data-add-current data-add="1"><svg class="icon"><use href="#i-cart"/></svg><span>أضف للسلة</span></button>
+          <div class="buy__dynamic"><button class="btn btn--dark btn--lg btn--block" data-add-current data-add="1">اشتري دلوقتي</button></div>
+        </div>
+        <div class="delivery-box">
+          <p class="delivery-box__row"><svg class="icon"><use href="#i-truck"/></svg><span><b>يوصلك خلال ٢–٥ أيام عمل</b></span></p>
+          <p class="delivery-box__row"><svg class="icon"><use href="#i-cash"/></svg><span>دفع آمن · الدفع عند الاستلام متاح</span></p>
+        </div>
+        <ul class="trust-grid">
+          <li><svg class="icon"><use href="#i-return"/></svg>استبدال واسترجاع خلال ١٤ يوم</li>
+          <li><svg class="icon"><use href="#i-drop"/></svg>خشب معالج ضد الرطوبة</li>
+          <li><svg class="icon"><use href="#i-assemble"/></svg>تركيب في دقايق بدون عُدّة</li>
+          <li><svg class="icon"><use href="#i-gift"/></svg>تغليف هدايا مجاني</li>
+        </ul>
+        <a class="wa-link" href="#"><svg class="icon"><use href="#i-whatsapp"/></svg> عندك سؤال؟ كلمنا واتساب</a>
+        <div>
+          <details class="accordion accordion--compact" open><summary><span class="label"><svg class="icon"><use href="#i-pencil"/></svg>عن القطعة</span><span class="accordion__icon"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="accordion__body">قطعة من المجموعة الرمضانية، مصممة بروح مصرية معاصرة. بتزيّن ركن اللمّة طول الشهر، وبعده تتفك وتتخزن في علبتها.</div></details>
+          <details class="accordion accordion--compact"><summary><span class="label"><svg class="icon"><use href="#i-ruler"/></svg>الخامة والأبعاد</span><span class="accordion__icon"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="accordion__body">خشب MDF معالج بعزل وقشرة خارجية، مع تطعيمات معدنية مختارة. الأبعاد حسب المقاس المختار.</div></details>
+          <details class="accordion accordion--compact"><summary><span class="label"><svg class="icon"><use href="#i-assemble"/></svg>التركيب والتخزين</span><span class="accordion__icon"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="accordion__body">بتتركب بالإيد في دقايق بدون عُدّة. بعد الاستخدام فكّها ورجّعها في علبتها، وخزّنها في مكان جاف.</div></details>
+          <details class="accordion accordion--compact"><summary><span class="label"><svg class="icon"><use href="#i-truck"/></svg>الشحن والاسترجاع</span><span class="accordion__icon"><svg class="icon"><use href="#i-plus"/></svg></span></summary><div class="accordion__body">توصيل لكل المحافظات خلال ٢–٥ أيام عمل. الدفع عند الاستلام متاح. استبدال واسترجاع خلال ١٤ يوم.</div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section section--dark pattern-bg">
+    <div class="container">
+      <div class="section-head section-head--center"><p class="eyebrow">إزاي بتتركب</p><h2 class="h2">يتفك. يتركب. يتلم.</h2></div>
+      <div class="assemble__grid">
+        <div class="step"><span class="step__num">01</span><span class="step__icon"><svg class="icon"><use href="#i-unfold"/></svg></span><h3 class="step__title">يتفك</h3><p class="step__text">بتوصلك مفكوكة في علبة صغيرة ومحمية.</p></div>
+        <div class="step"><span class="step__num">02</span><span class="step__icon"><svg class="icon"><use href="#i-assemble"/></svg></span><h3 class="step__title">يتركب</h3><p class="step__text">بالإيد في دقايق، من غير مسامير ولا عُدّة.</p></div>
+        <div class="step"><span class="step__num">03</span><span class="step__icon"><svg class="icon"><use href="#i-fold"/></svg></span><h3 class="step__title">يتلم</h3><p class="step__text">بعد الموسم تتخزن في أقل مساحة لحد السنة الجاية.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" id="reviews">
+    <div class="container">
+      <div class="section-head"><div class="section-head__text"><p class="eyebrow">كمّل اللمّة</p><h2 class="h2">قطع بتكمّل بعض</h2></div></div>
+      <div class="grid grid--4 scroller" data-grid-related></div>
+    </div>
+  </section>
+</div>
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <img src="lamma-logo-cream.png" alt="LAMMA" width="110" height="258">
+        <p>براند مصري بيحوّل التصميم لقطع منزلية حقيقية — تتفك، تتركب، وتتلم.</p>
+        <div class="footer__social">
+          <a href="#" aria-label="Instagram"><svg class="icon"><use href="#i-instagram"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg class="icon"><use href="#i-tiktok"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg class="icon"><use href="#i-facebook"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg class="icon"><use href="#i-whatsapp"/></svg></a>
+        </div>
+      </div>
+      <div><h3>تسوّق</h3><ul class="footer__links"><li><a href="#shop">المجموعة الرمضانية</a></li><li><a href="#tiles">الضيافة والتقديم</a></li><li><a href="#tiles">الفوانيس</a></li><li><a href="#gift">هدايا</a></li></ul></div>
+      <div><h3>المساعدة</h3><ul class="footer__links"><li><a href="#">الشحن والتوصيل</a></li><li><a href="#">الاستبدال والاسترجاع</a></li><li><a href="#">تعليمات التركيب</a></li><li><a href="#">تواصل معنا</a></li></ul></div>
+      <div><h3>تواصل معنا</h3><div class="rte"><p>متاحين يومياً من ١٠ ص لـ ١٠ م<br>القاهرة، مصر</p></div></div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 LAMMA · صنع بحب في مصر</p>
+      <div class="payment-icons"><span class="footer__cod"><svg class="icon"><use href="#i-cash"/></svg> الدفع عند الاستلام</span></div>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky ATC -->
+<div class="sticky-atc" data-sticky-atc>
+  <div class="container sticky-atc__inner">
+    <div class="sticky-atc__media" data-sticky-img></div>
+    <div class="sticky-atc__info"><p class="sticky-atc__title" data-p-title></p><div data-sticky-price></div></div>
+    <button class="btn" data-add-current data-add="1">أضف للسلة</button>
+  </div>
+</div>
+
+<!-- Menu drawer -->
+<div class="drawer" id="menu-drawer" tabindex="-1">
+  <div class="drawer__head"><img src="lamma-mark-brown.png" alt="LAMMA" height="44" width="18" style="height:44px;width:auto"><button class="icon-btn" data-close aria-label="إغلاق"><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <div class="drawer__body">
+    <ul class="mobile-nav">
+      <li><a href="#shop" data-close>المجموعة الرمضانية</a></li>
+      <li><a href="#tiles" data-close>تسوّق حسب الاستخدام</a></li>
+      <li><a href="#gift" data-close>هدايا</a></li>
+      <li><a href="#assemble" data-close>إزاي بتتركب</a></li>
+      <li><a href="#story" data-close>قصتنا</a></li>
+    </ul>
+    <ul class="mobile-nav__trust">
+      <li><svg class="icon"><use href="#i-cash"/></svg>الدفع عند الاستلام</li>
+      <li><svg class="icon"><use href="#i-truck"/></svg>توصيل لكل المحافظات خلال ٢–٥ أيام</li>
+      <li><svg class="icon"><use href="#i-return"/></svg>استبدال واسترجاع خلال ١٤ يوم</li>
+    </ul>
+  </div>
+  <div class="drawer__foot"><a class="wa-link" href="#"><svg class="icon"><use href="#i-whatsapp"/></svg> عندك سؤال؟ كلمنا واتساب</a></div>
+</div>
+
+<!-- Cart drawer -->
+<div class="drawer drawer--end" id="cart-drawer" tabindex="-1">
+  <div class="drawer__head"><p class="drawer__title">سلة التسوق <span data-cart-n style="font-family:var(--font-latin-display);font-size:16px;font-weight:500;opacity:.6"></span></p><button class="icon-btn" data-close aria-label="إغلاق"><svg class="icon"><use href="#i-close"/></svg></button></div>
+  <div class="drawer__body" data-cart-body></div>
+  <div class="drawer__foot" data-cart-foot hidden>
+    <div class="cart-totals"><span>الإجمالي</span><span class="price__current" style="font-family:var(--font-latin-display)" data-cart-total></span></div>
+    <p class="cart-foot-note">الشحن يُحسب في الخطوة الجاية</p>
+    <button class="btn btn--lg btn--block"><svg class="icon"><use href="#i-lock"/></svg> إتمام الطلب</button>
+    <p class="cart-secure"><svg class="icon"><use href="#i-cash"/></svg> دفع آمن · الدفع عند الاستلام متاح</p>
+  </div>
+</div>
+
+<a class="wa-float" href="#" aria-label="WhatsApp"><svg class="icon"><use href="#i-whatsapp"/></svg></a>
+<nav class="demo-bar" aria-label="صفحات العرض"><a href="#home" data-nav="home">الرئيسية</a><a href="#product" data-nav="product" data-open-product="1">صفحة المنتج</a></nav>
+<div class="overlay" data-overlay hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

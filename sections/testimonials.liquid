@@ -1,0 +1,58 @@
+<section class="section{% if section.settings.background != 'none' %} section--{{ section.settings.background }}{% endif %}">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 class="h2">{{ section.settings.title }}</h2>
+      {%- if section.settings.score != blank -%}
+        <div class="reviews-summary">
+          <b>{{ section.settings.score }}</b>
+          <span class="stars" aria-hidden="true">{% for i in (1..5) %}{% render 'icon', name: 'star' %}{% endfor %}</span>
+          <span style="font-size: 14px; color: var(--c-text-soft)">{{ section.settings.score_text }}</span>
+        </div>
+      {%- endif -%}
+    </div>
+    <div class="reviews reveal-stagger">
+      {%- for block in section.blocks -%}
+        <figure class="review" {{ block.shopify_attributes }}>
+          <span class="stars" aria-label="{{ block.settings.stars }}/5">{% for i in (1..block.settings.stars) %}{% render 'icon', name: 'star' %}{% endfor %}</span>
+          <blockquote class="review__text" style="margin: 0">{{ block.settings.text }}</blockquote>
+          <figcaption class="review__author">
+            <span class="review__avatar">{{ block.settings.name | slice: 0 }}</span>
+            <span>
+              <span class="review__name">{{ block.settings.name }}</span>
+              <span class="review__meta">{% render 'icon', name: 'verified' %} {{ block.settings.meta }}</span>
+            </span>
+          </figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "قالوا عن لَمّة" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "بيوت اتلمّت على قطعنا" },
+    { "type": "text", "id": "score", "label": "Average score", "default": "4.9" },
+    { "type": "text", "id": "score_text", "label": "Score caption", "default": "من عملاء التجربة الأولى" },
+    { "type": "select", "id": "background", "label": "Background", "default": "sand", "options": [
+      { "value": "none", "label": "Page" }, { "value": "white", "label": "White" }, { "value": "sand", "label": "Sand" }
+    ] }
+  ],
+  "blocks": [
+    {
+      "type": "review", "name": "Review",
+      "settings": [
+        { "type": "range", "id": "stars", "min": 1, "max": 5, "step": 1, "label": "Stars", "default": 5 },
+        { "type": "textarea", "id": "text", "label": "Review", "default": "التشطيب أحسن من الصور، والفانوس اتركب في دقيقتين. بعد العيد اتلم في علبته الصغيرة." },
+        { "type": "text", "id": "name", "label": "Name", "default": "منى" },
+        { "type": "text", "id": "meta", "label": "Meta", "default": "مشتري موثّق · القاهرة" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Testimonials", "blocks": [{ "type": "review" }, { "type": "review" }, { "type": "review" }] }]
+}
+{% endschema %}

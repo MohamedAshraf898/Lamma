@@ -1,0 +1,32 @@
+<section class="section section--dark pattern-bg">
+  <div class="container newsletter reveal">
+    <img class="newsletter__mark" src="{{ 'lamma-mark-gold.png' | asset_url }}" alt="" width="54" height="133" loading="lazy">
+    <h2 class="h2">{{ section.settings.title }}</h2>
+    {%- if section.settings.text != blank -%}<p class="lead" style="margin-inline: auto">{{ section.settings.text }}</p>{%- endif -%}
+    {%- form 'customer', id: 'NewsletterForm' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {%- if form.posted_successfully? -%}
+        <p class="form-success">{{ 'newsletter.success' | t }}</p>
+      {%- else -%}
+        <div class="newsletter__form">
+          <input type="email" name="contact[email]" required autocomplete="email" placeholder="{{ 'newsletter.email' | t }}" aria-label="{{ 'newsletter.email' | t }}">
+          <button type="submit" class="btn btn--gold">{{ 'newsletter.subscribe' | t }}</button>
+        </div>
+        {%- if form.errors -%}<p class="newsletter__note" style="color: #ffb4a0">{{ form.errors | default_errors }}</p>{%- endif -%}
+        {%- if section.settings.note != blank -%}<p class="newsletter__note">{{ section.settings.note }}</p>{%- endif -%}
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "كن أول من يعرف" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "اشترك وخد خصم ١٠٪ على أول طلب، وأول ما تنزل مجموعة جديدة هتوصلك قبل أي حد." },
+    { "type": "text", "id": "note", "label": "Small print", "default": "مش هنزعجك — رسالة واحدة مع كل مجموعة جديدة." }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

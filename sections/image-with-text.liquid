@@ -1,0 +1,92 @@
+{%- assign img = section.settings.image -%}
+<section class="section{% if section.settings.background != 'none' %} section--{{ section.settings.background }}{% endif %}">
+  <div class="container split{% if section.settings.reverse %} split--reverse{% endif %}">
+    <div class="split__media reveal">
+      {%- if img != blank -%}
+        {{ img | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1400', alt: img.alt }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+      {%- if section.settings.stamp_title != blank -%}
+        <div class="split__stamp">
+          <img src="{{ 'lamma-mark-brown.png' | asset_url }}" alt="" width="34" height="84" loading="lazy">
+          <div><b>{{ section.settings.stamp_title }}</b><span>{{ section.settings.stamp_text }}</span></div>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="split__content reveal">
+      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 class="h2">{{ section.settings.title }}</h2>
+      {%- if section.settings.text != blank -%}<div class="lead rte">{{ section.settings.text }}</div>{%- endif -%}
+      {%- if section.settings.quote != blank -%}<blockquote class="quote">{{ section.settings.quote }}</blockquote>{%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="split__points">
+          {%- for block in section.blocks -%}
+            {%- case block.type -%}
+              {%- when 'point' -%}
+                <div class="split__point" {{ block.shopify_attributes }}>
+                  <span class="split__point-icon">{% render 'icon', name: block.settings.icon %}</span>
+                  <div><h3>{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div>
+                </div>
+            {%- endcase -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.stats != blank -%}
+        <div class="stats">
+          {%- assign stats = section.settings.stats | newline_to_br | split: '<br />' -%}
+          {%- for row in stats -%}
+            {%- assign parts = row | strip | split: '|' -%}
+            {%- if parts.size == 2 -%}<div class="stat"><b>{{ parts[0] | strip }}</b><span>{{ parts[1] | strip }}</span></div>{%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.cta_label != blank -%}
+        <div style="margin-block-start: 30px">
+          <a href="{{ section.settings.cta_link }}" class="btn{% if section.settings.background == 'dark' %} btn--gold{% endif %}">{{ section.settings.cta_label }} {% render 'icon', name: 'arrow', class: 'icon--arrow' %}</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "checkbox", "id": "reverse", "label": "Image on the other side", "default": false },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "من الفكرة إلى المنتج" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "مصممة بإيد مهندسين، مش منسوخة من السوق" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>بدأت لَمّة بسؤال بسيط: بدل ما نصمم فكرة ونبيعها، ليه ما نحولش التصميم نفسه لمنتج حقيقي تقدر تشتريه وتستخدمه؟</p>" },
+    { "type": "text", "id": "quote", "label": "Quote" },
+    { "type": "textarea", "id": "stats", "label": "Stats", "info": "One per line: value | label" },
+    { "type": "text", "id": "stamp_title", "label": "Image stamp title", "default": "صنع في مصر" },
+    { "type": "text", "id": "stamp_text", "label": "Image stamp text", "default": "تصميم وتصنيع محلي ١٠٠٪" },
+    { "type": "text", "id": "cta_label", "label": "Button" },
+    { "type": "url", "id": "cta_link", "label": "Button link" },
+    { "type": "select", "id": "background", "label": "Background", "default": "none", "options": [
+      { "value": "none", "label": "Page" }, { "value": "white", "label": "White" }, { "value": "sand", "label": "Sand" }
+    ] }
+  ],
+  "blocks": [
+    {
+      "type": "point", "name": "Point",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "layers", "options": [
+          { "value": "layers", "label": "Layers" }, { "value": "drop", "label": "Moisture" }, { "value": "gem", "label": "Metal" },
+          { "value": "ruler", "label": "Ruler" }, { "value": "pencil", "label": "Design" }, { "value": "shield", "label": "Shield" }, { "value": "egypt", "label": "Heritage" }
+        ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "خشب MDF معالج" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "Image with text" }]
+}
+{% endschema %}

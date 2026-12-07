@@ -1,0 +1,15 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "color_brown": "#7A4B2E",
+      "color_espresso": "#2A1A10",
+      "color_ink": "#3B2416",
+      "color_sand": "#E3CFAF",
+      "color_cream": "#F8F2E8",
+      "color_gold": "#D4AF37",
+      "color_sale": "#B5482B",
+      "free_shipping_threshold": 1500
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "m1": { "type": "menu", "settings": { "title": "تسوّق", "menu": "main-menu" } },
+        "m2": { "type": "menu", "settings": { "title": "المساعدة", "menu": "footer" } },
+        "t1": { "type": "text", "settings": { "title": "تواصل معنا", "text": "<p>متاحين يومياً من ١٠ ص لـ ١٠ م<br>القاهرة، مصر</p>" } }
+      },
+      "block_order": ["m1", "m2", "t1"],
+      "settings": {}
+    }
+  },
+  "order": ["footer"]
+}

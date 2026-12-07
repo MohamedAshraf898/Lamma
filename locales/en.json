@@ -1,0 +1,90 @@
+{
+  "general": {
+    "page": "Page {{ page }}",
+    "shop_now": "Shop now",
+    "back_home": "Back to home",
+    "read_more": "Learn more",
+    "not_found_title": "Page not found",
+    "not_found_text": "The link may have changed. Try searching or head back to the collection.",
+    "view_all": "View all"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "close": "Close",
+    "menu": "Menu",
+    "search": "Search",
+    "cart": "Cart",
+    "account": "Account",
+    "previous": "Previous",
+    "next": "Next",
+    "increase": "Increase quantity",
+    "decrease": "Decrease quantity"
+  },
+  "products": {
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "from": "From {{ price }}",
+    "save": "Save {{ amount }}",
+    "sale_badge": "Sale",
+    "new_badge": "New",
+    "low_stock": "Only {{ count }} left",
+    "in_stock": "In stock, ready to ship",
+    "delivery": "Arrives {{ from }} – {{ to }}",
+    "quantity": "Quantity",
+    "quick_add": "Quick add",
+    "choose_options": "Choose options",
+    "reviews": "{{ count }} reviews",
+    "related": "You may also like",
+    "ask_whatsapp": "Questions? Chat on WhatsApp",
+    "secure_checkout": "Secure checkout · Cash on delivery available",
+    "gallery": "Product images",
+    "vendor": "Made in Egypt"
+  },
+  "cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty",
+    "empty_text": "Start with the Ramadan collection.",
+    "continue": "Continue shopping",
+    "checkout": "Checkout",
+    "subtotal": "Subtotal",
+    "taxes_note": "Shipping calculated at checkout",
+    "remove": "Remove",
+    "added": "Added to cart ✓",
+    "error": "Something went wrong, please try again",
+    "free_shipping_remaining": "You're {{ amount }} away from free shipping",
+    "free_shipping_unlocked": "You've unlocked free shipping 🎉",
+    "upsell_title": "Complete the set",
+    "note_label": "Gift message (optional)",
+    "note_placeholder": "We'll print it on a gift card",
+    "view_cart": "View cart",
+    "add": "Add"
+  },
+  "collections": {
+    "filter": "Filter",
+    "sort": "Sort by",
+    "products_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "no_products": "No products match these filters.",
+    "clear": "Clear all",
+    "apply": "Show results",
+    "from": "From",
+    "to": "To"
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search products…",
+    "results_for": "Results for “{{ terms }}”",
+    "no_results": "No results for “{{ terms }}”."
+  },
+  "newsletter": {
+    "email": "Email address",
+    "subscribe": "Subscribe",
+    "success": "Thanks! We'll let you know when the collection drops."
+  },
+  "footer": {
+    "copyright": "© {{ year }} {{ shop }} · Made in Egypt"
+  }
+}

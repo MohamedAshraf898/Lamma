@@ -1,0 +1,23 @@
+{%- if settings.free_shipping_enable and settings.free_shipping_threshold > 0 -%}
+  {%- liquid
+    assign threshold = settings.free_shipping_threshold | times: 100
+    assign total = cart.total_price
+    assign remaining = threshold | minus: total
+    assign pct = total | times: 100 | divided_by: threshold
+    if pct > 100
+      assign pct = 100
+    endif
+    assign remaining_money = remaining | money
+  -%}
+  <div class="ship-bar{% if remaining <= 0 %} is-unlocked{% endif %}">
+    <p class="ship-bar__text">
+      {% render 'icon', name: 'truck' %}
+      {%- if remaining > 0 -%}
+        {{ 'cart.free_shipping_remaining' | t: amount: remaining_money }}
+      {%- else -%}
+        {{ 'cart.free_shipping_unlocked' | t }}
+      {%- endif -%}
+    </p>
+    <div class="ship-bar__track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}"><div class="ship-bar__fill" style="width: {{ pct }}%"></div></div>
+  </div>
+{%- endif -%}

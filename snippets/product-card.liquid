@@ -1,0 +1,74 @@
+{%- comment -%} Usage: {% render 'product-card', product: product, index: forloop.index %} {%- endcomment -%}
+{%- liquid
+  assign v = product.selected_or_first_available_variant
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+    assign pct = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round
+  endif
+  assign now_s = 'now' | date: '%s' | plus: 0
+  assign pub_s = product.published_at | date: '%s' | plus: 0
+  assign days_old = now_s | minus: pub_s | divided_by: 86400
+  assign lazy = 'lazy'
+  if index and index <= 2
+    assign lazy = 'eager'
+  endif
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count
+-%}
+<article class="card">
+  <div class="card__media">
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 900 | image_tag: class: 'img-1', loading: lazy, sizes: '(min-width: 1100px) 25vw, (min-width: 750px) 33vw, 50vw', widths: '360, 540, 720, 900', alt: product.featured_media.alt | default: product.title }}
+      {%- if product.media.size > 1 -%}
+        {{ product.media[1] | image_url: width: 900 | image_tag: class: 'img-2', loading: 'lazy', sizes: '(min-width: 1100px) 25vw, (min-width: 750px) 33vw, 50vw', widths: '360, 540, 720, 900', alt: '' }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+
+    <div class="card__badges">
+      {%- if product.available == false -%}
+        <span class="badge badge--sold">{{ 'products.sold_out' | t }}</span>
+      {%- elsif on_sale -%}
+        <span class="badge badge--sale">−{{ pct }}%</span>
+      {%- endif -%}
+      {%- if days_old < 30 and product.available -%}
+        <span class="badge badge--gold">{{ 'products.new_badge' | t }}</span>
+      {%- endif -%}
+      {%- for tag in product.tags -%}
+        {%- if tag contains 'badge:' -%}<span class="badge">{{ tag | remove: 'badge:' }}</span>{%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    {%- if product.available -%}
+      <div class="card__quick">
+        {%- if product.has_only_default_variant -%}
+          <form action="{{ routes.cart_add_url }}" method="post" data-quick-add>
+            <input type="hidden" name="id" value="{{ v.id }}">
+            <button type="submit" class="btn btn--sm" aria-label="{{ 'products.quick_add' | t }} — {{ product.title | escape }}">
+              {% render 'icon', name: 'plus' %}<span>{{ 'products.quick_add' | t }}</span>
+            </button>
+          </form>
+        {%- else -%}
+          <a href="{{ product.url }}" class="btn btn--sm" aria-label="{{ 'products.choose_options' | t }} — {{ product.title | escape }}">
+            {% render 'icon', name: 'plus' %}<span>{{ 'products.choose_options' | t }}</span>
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="card__body">
+    {%- if rating -%}
+      <div class="card__rating">
+        <span class="stars" aria-hidden="true">{% for i in (1..5) %}{% render 'icon', name: 'star' %}{% endfor %}</span>
+        <span>{{ rating.rating | round: 1 }} ({{ rating_count }})</span>
+      </div>
+    {%- endif -%}
+    <h3 class="card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+    {%- assign subtitle = product.metafields.custom.subtitle -%}
+    {%- if subtitle != blank -%}<p class="card__sub">{{ subtitle }}</p>{%- endif -%}
+    {% render 'price', product: product %}
+  </div>
+</article>

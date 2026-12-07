@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "t1": { "type": "tab", "settings": { "title": "الخامة والأبعاد", "icon": "ruler", "metafield_key": "custom.materials", "content": "<p>خشب MDF معالج بعزل وقشرة خارجية، مع تطعيمات معدنية مختارة.</p>" } },
+        "t2": { "type": "tab", "settings": { "title": "التركيب والتخزين", "icon": "assemble", "metafield_key": "custom.assembly", "content": "<p>بتتركب بالإيد في دقايق بدون عُدّة. بعد الاستخدام فكّها ورجّعها في علبتها، وخزّنها في مكان جاف.</p>" } },
+        "t3": { "type": "tab", "settings": { "title": "الشحن والاسترجاع", "icon": "truck", "content": "<p>توصيل لكل المحافظات خلال ٢–٥ أيام عمل. الدفع عند الاستلام متاح. استبدال واسترجاع خلال ١٤ يوم.</p>" } }
+      },
+      "block_order": ["t1", "t2", "t3"],
+      "settings": {}
+    },
+    "assemble": {
+      "type": "assemble",
+      "blocks": {
+        "s1": { "type": "step", "settings": { "icon": "unfold", "title": "يتفك", "text": "بتوصلك مفكوكة في علبة صغيرة ومحمية." } },
+        "s2": { "type": "step", "settings": { "icon": "assemble", "title": "يتركب", "text": "بالإيد في دقايق، من غير مسامير ولا عُدّة." } },
+        "s3": { "type": "step", "settings": { "icon": "fold", "title": "يتلم", "text": "بعد الموسم تتخزن في أقل مساحة لحد السنة الجاية." } }
+      },
+      "block_order": ["s1", "s2", "s3"],
+      "settings": { "eyebrow": "إزاي بتتركب", "title": "يتفك. يتركب. يتلم.", "text": "", "cta_label": "" }
+    },
+    "related": { "type": "related-products", "settings": {} }
+  },
+  "order": ["main", "assemble", "related"]
+}

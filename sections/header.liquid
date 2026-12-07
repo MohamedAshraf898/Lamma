@@ -1,0 +1,113 @@
+{%- assign menu = section.settings.menu -%}
+<div class="header-wrap" style="--logo-h: {{ settings.logo_height }}px">
+  <header class="header" data-header>
+    <div class="container header__inner">
+      <div class="header__start">
+        <button class="icon-btn header__menu-toggle" type="button" data-open="menu-drawer" aria-controls="menu-drawer" aria-expanded="false" aria-label="{{ 'accessibility.menu' | t }}">
+          {% render 'icon', name: 'menu' %}
+        </button>
+        <a href="{{ routes.root_url }}" class="header__logo header__logo--start" aria-label="{{ shop.name }}">
+          {% render 'logo', kind: 'mark' %}
+          {%- if section.settings.show_wordmark -%}<span class="header__wordmark">LAMMA</span>{%- endif -%}
+        </a>
+        <button class="icon-btn header__search-mobile" type="button" data-toggle-search aria-label="{{ 'accessibility.search' | t }}">
+          {% render 'icon', name: 'search' %}
+        </button>
+      </div>
+
+      <a href="{{ routes.root_url }}" class="header__logo header__logo--center" aria-label="{{ shop.name }}">
+        {% render 'logo', kind: 'mark' %}
+        {%- if section.settings.show_wordmark -%}<span class="header__wordmark">LAMMA</span>{%- endif -%}
+      </a>
+
+      <nav class="header__nav" aria-label="{{ 'accessibility.menu' | t }}">
+        <ul>
+          {%- for link in menu.links -%}
+            <li>
+              <a href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>
+                {{ link.title }}
+                {%- if forloop.first and section.settings.nav_badge != blank -%}<span class="nav-badge">{{ section.settings.nav_badge }}</span>{%- endif -%}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+
+      <div class="header__end">
+        <button class="icon-btn hide-mobile" type="button" data-toggle-search aria-label="{{ 'accessibility.search' | t }}">
+          {% render 'icon', name: 'search' %}
+        </button>
+        {%- if shop.customer_accounts_enabled -%}
+          <a class="icon-btn hide-mobile" href="{{ routes.account_url }}" aria-label="{{ 'accessibility.account' | t }}">{% render 'icon', name: 'user' %}</a>
+        {%- endif -%}
+        <a class="icon-btn" href="{{ routes.cart_url }}" data-open="cart-drawer" aria-label="{{ 'accessibility.cart' | t }}">
+          {% render 'icon', name: 'cart' %}
+          <span class="cart-count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="search-drop" data-search-drop hidden>
+      <form action="{{ routes.search_url }}" method="get" role="search" class="container">
+        <input type="hidden" name="type" value="product">
+        <input type="search" name="q" placeholder="{{ 'search.placeholder' | t }}" aria-label="{{ 'accessibility.search' | t }}" autocomplete="off">
+        <button type="submit" class="btn">{% render 'icon', name: 'search' %}</button>
+      </form>
+    </div>
+  </header>
+</div>
+
+<div class="drawer" id="menu-drawer" data-drawer aria-hidden="true" role="dialog" aria-label="{{ 'accessibility.menu' | t }}" tabindex="-1">
+  <div class="drawer__head">
+    {% render 'logo', kind: 'mark', height: 44 %}
+    <button class="icon-btn" type="button" data-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', name: 'close' %}</button>
+  </div>
+  <div class="drawer__body">
+    <ul class="mobile-nav">
+      {%- for link in menu.links -%}
+        <li>
+          <a href="{{ link.url }}">{{ link.title }} {% render 'icon', name: 'chevron', class: 'rot' %}</a>
+          {%- if link.links.size > 0 -%}
+            <ul class="sub">{% for child in link.links %}<li><a href="{{ child.url }}">{{ child.title }}</a></li>{% endfor %}</ul>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+    <ul class="mobile-nav__trust">
+      <li>{% render 'icon', name: 'cash' %}{{ settings.trust_1 }}</li>
+      <li>{% render 'icon', name: 'truck' %}{{ settings.trust_2 }}</li>
+      <li>{% render 'icon', name: 'return' %}{{ settings.trust_3 }}</li>
+    </ul>
+  </div>
+  {%- if settings.whatsapp_number != blank -%}
+    <div class="drawer__foot">
+      <a class="wa-link" href="https://wa.me/{{ settings.whatsapp_number }}?text={{ settings.whatsapp_message | url_encode }}" target="_blank" rel="noopener">
+        {% render 'icon', name: 'whatsapp' %} {{ 'products.ask_whatsapp' | t }}
+      </a>
+    </div>
+  {%- endif -%}
+</div>
+
+<style>
+  .header__logo--center { justify-self: center; }
+  .header__search-mobile { display: inline-grid; }
+  .header__logo--start { display: none; }
+  .mobile-nav .icon.rot { width: 18px; height: 18px; transform: rotate(90deg); opacity: .5; }
+  html[dir="ltr"] .mobile-nav .icon.rot { transform: rotate(-90deg); }
+  @media (min-width: 990px) {
+    .header__logo--center, .header__search-mobile { display: none; }
+    .header__logo--start { display: flex; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "show_wordmark", "label": "Show LAMMA wordmark next to logo", "default": true },
+    { "type": "text", "id": "nav_badge", "label": "Badge on first menu item", "default": "جديد" }
+  ]
+}
+{% endschema %}

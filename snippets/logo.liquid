@@ -1,0 +1,21 @@
+{%- comment -%}
+  Renders the brand logo. variant: 'dark' (brown on light) | 'light' (cream on dark). kind: 'mark' | 'full'
+{%- endcomment -%}
+{%- liquid
+  assign variant = variant | default: 'dark'
+  assign kind = kind | default: 'mark'
+  assign h = height | default: settings.logo_height
+  if variant == 'light'
+    assign custom = settings.logo_light
+    assign color = 'cream'
+  else
+    assign custom = settings.logo
+    assign color = 'brown'
+  endif
+  assign file = 'lamma-' | append: kind | append: '-' | append: color | append: '.png'
+-%}
+{%- if custom != blank -%}
+  {{ custom | image_url: height: 240 | image_tag: alt: shop.name, height: h, loading: loading | default: 'eager' }}
+{%- else -%}
+  <img src="{{ file | asset_url }}" alt="{{ shop.name }}" height="{{ h }}" width="{{ h | times: 0.42 | round }}" loading="{{ loading | default: 'eager' }}">
+{%- endif -%}

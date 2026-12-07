@@ -1,0 +1,79 @@
+<div class="drawer drawer--end" id="cart-drawer" data-drawer data-cart-drawer aria-hidden="true" role="dialog" aria-label="{{ 'cart.title' | t }}" tabindex="-1">
+  <div class="drawer__head">
+    <p class="drawer__title">{{ 'cart.title' | t }} {% if cart.item_count > 0 %}<span style="font-family: var(--font-latin-display); font-size: 16px; font-weight: 500; opacity: .6">({{ cart.item_count }})</span>{% endif %}</p>
+    <button class="icon-btn" type="button" data-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', name: 'close' %}</button>
+  </div>
+
+  {%- if cart.item_count > 0 -%}
+    <div class="drawer__body">
+      {% render 'free-shipping-bar' %}
+      <div data-cart-lines>{% render 'cart-lines' %}</div>
+
+      {%- assign upsell = settings.cart_upsell_collection -%}
+      {%- if upsell != blank and upsell.products_count > 0 -%}
+        {%- assign in_cart = cart.items | map: 'product_id' -%}
+        {%- capture upsell_items -%}
+          {%- for p in upsell.products limit: 8 -%}
+            {%- if in_cart contains p.id or p.available == false -%}{%- continue -%}{%- endif -%}
+            <div class="upsell__item">
+              {%- if p.featured_media -%}{{ p.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', alt: p.title }}{%- endif -%}
+              <div class="upsell__info">
+                <p class="upsell__name">{{ p.title }}</p>
+                {% render 'price', product: p %}
+              </div>
+              {%- if p.has_only_default_variant -%}
+                <form action="{{ routes.cart_add_url }}" method="post" data-quick-add>
+                  <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}">
+                  <button class="btn btn--sm btn--outline" type="submit">{{ 'cart.add' | t }}</button>
+                </form>
+              {%- else -%}
+                <a class="btn btn--sm btn--outline" href="{{ p.url }}">{{ 'cart.add' | t }}</a>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- if upsell_items != blank -%}
+          <div class="upsell">
+            <p class="upsell__title">{{ 'cart.upsell_title' | t }}</p>
+            <div class="upsell__list">{{ upsell_items }}</div>
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if settings.cart_gift_note -%}
+        <div class="cart-note">
+          <label for="CartDrawerNote">{% render 'icon', name: 'gift' %} {{ 'cart.note_label' | t }}</label>
+          <textarea id="CartDrawerNote" data-cart-note placeholder="{{ 'cart.note_placeholder' | t }}">{{ cart.note }}</textarea>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="drawer__foot">
+      {%- for d in cart.cart_level_discount_applications -%}
+        <p class="cart-discounts"><span>{{ d.title }}</span><span>−{{ d.total_allocated_amount | money }}</span></p>
+      {%- endfor -%}
+      <div class="cart-totals"><span>{{ 'cart.subtotal' | t }}</span><span class="price__current" style="font-family: var(--font-latin-display)">{{ cart.total_price | money }}</span></div>
+      <p class="cart-foot-note">{{ 'cart.taxes_note' | t }}</p>
+      <form action="{{ routes.cart_url }}" method="post">
+        <button type="submit" name="checkout" class="btn btn--lg btn--block">{% render 'icon', name: 'lock' %} {{ 'cart.checkout' | t }}</button>
+      </form>
+      <p class="cart-secure">{% render 'icon', name: 'cash' %} {{ 'products.secure_checkout' | t }}</p>
+    </div>
+  {%- else -%}
+    <div class="drawer__body">
+      <div class="cart-empty">
+        <img src="{{ 'lamma-mark-brown.png' | asset_url }}" alt="" width="70" height="170" loading="lazy">
+        <p class="h3">{{ 'cart.empty' | t }}</p>
+        <p style="color: var(--c-text-soft)">{{ 'cart.empty_text' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn">{{ 'general.shop_now' | t }} {% render 'icon', name: 'arrow', class: 'icon--arrow' %}</a>
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": []
+}
+{% endschema %}

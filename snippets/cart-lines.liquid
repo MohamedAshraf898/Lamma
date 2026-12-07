@@ -1,0 +1,31 @@
+{%- for item in cart.items -%}
+  <div class="line" data-line="{{ forloop.index }}" data-key="{{ item.key }}">
+    <a href="{{ item.url }}" class="line__media">
+      {%- if item.image -%}
+        {{ item.image | image_url: width: 200 | image_tag: loading: 'lazy', alt: item.title }}
+      {%- endif -%}
+    </a>
+    <div>
+      <div class="line__top">
+        <div>
+          <a href="{{ item.url }}" class="line__title">{{ item.product.title }}</a>
+          {%- unless item.product.has_only_default_variant -%}<p class="line__variant">{{ item.variant.title }}</p>{%- endunless -%}
+          {%- for p in item.properties -%}{%- unless p.first contains '_' or p.last == blank -%}<p class="line__variant">{{ p.first }}: {{ p.last }}</p>{%- endunless -%}{%- endfor -%}
+          {%- for d in item.line_level_discount_allocations -%}<p class="line__discount">{{ d.discount_application.title }} (−{{ d.amount | money }})</p>{%- endfor -%}
+        </div>
+        <p class="line__price">
+          {{ item.final_line_price | money }}
+          {%- if item.original_line_price > item.final_line_price -%}<s>{{ item.original_line_price | money }}</s>{%- endif -%}
+        </p>
+      </div>
+      <div class="line__bottom">
+        <div class="qty qty--sm" data-qty>
+          <button type="button" data-qty-minus aria-label="{{ 'accessibility.decrease' | t }}">{% render 'icon', name: 'minus' %}</button>
+          <input type="number" min="0" value="{{ item.quantity }}" data-line-qty="{{ forloop.index }}" aria-label="{{ 'products.quantity' | t }}">
+          <button type="button" data-qty-plus aria-label="{{ 'accessibility.increase' | t }}">{% render 'icon', name: 'plus' %}</button>
+        </div>
+        <button type="button" class="line__remove" data-line-remove="{{ forloop.index }}">{{ 'cart.remove' | t }}</button>
+      </div>
+    </div>
+  </div>
+{%- endfor -%}

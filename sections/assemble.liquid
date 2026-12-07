@@ -1,0 +1,56 @@
+<section class="section section--dark pattern-bg" id="assemble">
+  <div class="container">
+    <div class="section-head section-head--center reveal">
+      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h2 class="h2">{{ section.settings.title }}</h2>
+      {%- if section.settings.text != blank -%}<p class="lead">{{ section.settings.text }}</p>{%- endif -%}
+    </div>
+
+    <div class="assemble__grid reveal-stagger">
+      {%- for block in section.blocks -%}
+        <div class="step" {{ block.shopify_attributes }}>
+          <span class="step__num">0{{ forloop.index }}</span>
+          <span class="step__icon">{% render 'icon', name: block.settings.icon %}</span>
+          <h3 class="step__title">{{ block.settings.title }}</h3>
+          <p class="step__text">{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.cta_label != blank -%}
+      <div class="assemble__foot reveal">
+        <p>{{ section.settings.foot_text }}</p>
+        <a href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}" class="btn btn--gold">{{ section.settings.cta_label }} {% render 'icon', name: 'arrow', class: 'icon--arrow' %}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "How it works (3 steps)",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "فلسفة لَمّة" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "يتفك. يتركب. يتلم." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "اسمنا جاي من «اللمّ» — منتجات بتتجمع وقت اللمّة، وبتتلم وتتخزن بعدها في أقل مساحة." },
+    { "type": "text", "id": "foot_text", "label": "Footer text", "default": "كل قطعة معاها كارت تركيب مصوّر — من غير عُدّة." },
+    { "type": "text", "id": "cta_label", "label": "Button", "default": "شوف القطع" },
+    { "type": "url", "id": "cta_link", "label": "Button link" }
+  ],
+  "blocks": [
+    {
+      "type": "step", "name": "Step",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "assemble", "options": [
+          { "value": "assemble", "label": "Assemble" }, { "value": "unfold", "label": "Unfold" }, { "value": "fold", "label": "Store" },
+          { "value": "ruler", "label": "Ruler" }, { "value": "layers", "label": "Layers" }, { "value": "gem", "label": "Gem" }, { "value": "drop", "label": "Moisture" }
+        ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "يتركب" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "How it works" }]
+}
+{% endschema %}

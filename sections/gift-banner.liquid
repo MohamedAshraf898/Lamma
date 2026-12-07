@@ -1,0 +1,40 @@
+{%- assign img = section.settings.image -%}
+<section class="section section--tight">
+  <div class="container">
+    <div class="gift pattern-bg reveal">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        <h2 class="h2">{{ section.settings.title }}</h2>
+        {%- if section.settings.text != blank -%}<p class="lead">{{ section.settings.text }}</p>{%- endif -%}
+        <ul class="gift__list">
+          {%- assign items = section.settings.bullets | newline_to_br | split: '<br />' -%}
+          {%- for it in items -%}{%- assign t = it | strip -%}{%- if t != blank -%}<li>{% render 'icon', name: 'check' %}{{ t }}</li>{%- endif -%}{%- endfor -%}
+        </ul>
+        <a href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}" class="btn btn--gold btn--lg">{% render 'icon', name: 'gift' %} {{ section.settings.cta_label }}</a>
+      </div>
+      <div class="gift__media">
+        {%- if img != blank -%}
+          {{ img | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 40vw, 100vw', widths: '500, 800, 1000', alt: img.alt }}
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Gift banner",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "هدية رمضان" },
+    { "type": "text", "id": "title", "label": "Heading", "default": "أحلى هدية للّمّة" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "ابعت قطعة لَمّة لحد بتحبه — بنغلّفها ونكتب رسالتك على كارت باسمك." },
+    { "type": "textarea", "id": "bullets", "label": "Bullets (one per line)", "default": "تغليف هدايا فاخر بدون تكلفة إضافية\nكارت إهداء برسالتك\nمن غير فاتورة جوه الطرد" },
+    { "type": "text", "id": "cta_label", "label": "Button", "default": "اختار الهدية" },
+    { "type": "url", "id": "cta_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Gift banner" }]
+}
+{% endschema %}
