@@ -404,7 +404,7 @@ html[dir="ltr"] .stage__art { inset: 0 0 0 auto; }
 /* ===== CRO layer ===== */
 /* Rotating bar */
 .bar { position: relative; height: 38px; padding: 0; overflow: hidden; }
-.bar p { position: absolute; inset: 0; display: grid; place-items: center; padding-inline: var(--gut); white-space: nowrap; font-size: 14px; opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s var(--ease); }
+.bar p { position: absolute; inset: 0; display: block; line-height: 38px; text-align: center; overflow: hidden; text-overflow: ellipsis; padding-inline: var(--gut); white-space: nowrap; font-size: 14px; opacity: 0; transform: translateY(8px); transition: opacity .5s, transform .5s var(--ease); }
 .bar p.is-on { opacity: 1; transform: none; }
 @media (max-width: 420px) { .bar p { font-size: 12.5px; } }
 
